@@ -29,6 +29,7 @@
       --shadow-soft: 0 20px 40px rgba(160, 175, 155, 0.18);
       --poster-accent: #C1CDBA;
       --poster-gold: #E6D3A3;
+      --mobile-scale: 1;
     }
 
     body, .card, .social-btn, .gallery-item, .poster-frame {
@@ -84,6 +85,12 @@
       100% { transform: translate(50px, 70px) scale(1.1); }
     }
 
+    .mobile-scale-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
     .container {
       width: 100%;
       max-width: 920px;
@@ -110,7 +117,6 @@
       gap: 1.4rem;
     }
 
-    /* Desktop-proportioned Poster Stage */
     .poster-frame {
       position: relative;
       width: 100%;
@@ -228,14 +234,13 @@
       letter-spacing: 0.03em;
     }
 
-    /* Crisp & Readable Bio + Socials */
     .bio {
       text-align: center;
       max-width: 680px;
       margin: 0 auto;
       line-height: 1.75;
       color: var(--text-muted);
-      font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+      font-size: clamp(0.92rem, 1.4vw, 1.05rem);
       font-weight: 400;
       white-space: pre-line;
     }
@@ -274,7 +279,7 @@
 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
       color: var(--text-dark);
       margin-bottom: 1.6rem;
       text-align: center;
@@ -291,7 +296,6 @@
       margin: 0.6rem auto 0;
     }
 
-    /* Desktop-style 2-column Gallery Grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -330,7 +334,7 @@
     .gallery-item:hover img { transform: scale(1.03); }
 
     footer { text-align: center; padding: 0.75rem 0; }
-    .copyright { font-size: 0.9rem; color: var(--text-muted); }
+    .copyright { font-size: 0.88rem; color: var(--text-muted); }
 
     .modal {
       position: fixed;
@@ -387,51 +391,22 @@
       z-index: 1010;
     }
 
-    /* Mobile layout: keep 2-column desktop-proportioned gallery & poster with crisp readable text */
-    @media (max-width: 640px) {
+    /* Render exact 920px desktop layout scaled to fit phone screen */
+    @media (max-width: 952px) {
       body {
-        padding: 1.15rem 0.75rem;
+        padding: 1.5rem 0;
         align-items: flex-start;
       }
-      .container {
-        gap: 1.35rem;
+      .mobile-scale-stage {
+        overflow: hidden;
+        width: 100%;
       }
-      .card {
-        padding: 1.25rem;
-        border-radius: 22px;
-      }
-      .poster-frame {
-        border-radius: 16px;
-      }
-      .poster-frame .bg-typography {
-        font-size: clamp(68px, 24.5vw, 242px);
-      }
-      @supports (font-size: 28cqw) {
-        .poster-frame .bg-typography {
-          font-size: 28cqw;
-        }
-      }
-      .poster-frame .subject-wrapper {
-        margin-bottom: 10px;
-      }
-      .poster-frame .subject-wrapper img {
-        margin-bottom: 10px;
-      }
-      .bio {
-        font-size: 0.96rem;
-        line-height: 1.7;
-      }
-      .social-btn {
-        width: 46px;
-        height: 46px;
-        font-size: 1.25rem;
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.85rem;
-      }
-      .gallery-item {
-        border-radius: 12px;
+      .container.force-desktop-view {
+        width: 920px;
+        max-width: 920px;
+        flex-shrink: 0;
+        transform: scale(var(--mobile-scale));
+        transform-origin: top center;
       }
     }
   </style>
@@ -444,43 +419,68 @@
     <div class="blob blob-3"></div>
   </div>
 
-  <div class="container">
-    <div class="card profile-header">
-      <div class="poster-frame" id="poster">
-        <div class="top-left" id="posterCurrentDate"></div>
-        <div class="top-right" id="posterTopRight"></div>
-        <h2 class="bg-typography" id="bgName"></h2>
-        <div class="subject-wrapper" id="posterSubjectWrap"></div>
-        <div class="bottom-left">
-          <span class="role-top" id="roleTop"></span>
-          <span class="role-bottom" id="roleBottom"></span>
+  <div class="mobile-scale-stage" id="mobileScaleStage">
+    <div class="container" id="mainContainer">
+      <div class="card profile-header">
+        <div class="poster-frame" id="poster">
+          <div class="top-left" id="posterCurrentDate"></div>
+          <div class="top-right" id="posterTopRight"></div>
+          <h2 class="bg-typography" id="bgName"></h2>
+          <div class="subject-wrapper" id="posterSubjectWrap"></div>
+          <div class="bottom-left">
+            <span class="role-top" id="roleTop"></span>
+            <span class="role-bottom" id="roleBottom"></span>
+          </div>
         </div>
+
+        <div class="bio" id="bioContent"></div>
+        <div class="social-links" id="socialLinks"></div>
       </div>
 
-      <div class="bio" id="bioContent"></div>
-      <div class="social-links" id="socialLinks"></div>
-    </div>
+      <div class="card">
+        <h2 class="section-title" id="galleryTitle"></h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
 
-    <div class="card">
-      <h2 class="section-title" id="galleryTitle"></h2>
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <footer>
+        <p class="copyright" id="footerCopy"></p>
+        <p class="copyright"><span id="current-date"></span></p>
+      </footer>
     </div>
-
-    <footer>
-      <p class="copyright" id="footerCopy"></p>
-      <p class="copyright"><span id="current-date"></span></p>
-    </footer>
   </div>
 
   <div class="modal" id="modal">
     <span class="modal-close" id="modalClose">&times;</span>
     <div id="modalContent"></div>
   </div>
-
-     <script type="module">
+<script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const CACHE_KEY = "portfolio_site_data_v1";
+
+    const DESKTOP_WIDTH = 920;
+    const stageEl = document.getElementById("mobileScaleStage");
+    const containerEl = document.getElementById("mainContainer");
+
+    function updateMobileDesktopScale() {
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      if (vw <= DESKTOP_WIDTH) {
+        const scale = vw / DESKTOP_WIDTH;
+        containerEl.classList.add("force-desktop-view");
+        document.documentElement.style.setProperty("--mobile-scale", String(scale));
+        requestAnimationFrame(() => {
+          const rect = containerEl.getBoundingClientRect();
+          stageEl.style.height = `${Math.ceil(rect.height)}px`;
+        });
+      } else {
+        containerEl.classList.remove("force-desktop-view");
+        document.documentElement.style.setProperty("--mobile-scale", "1");
+        stageEl.style.height = "";
+      }
+    }
+
+    window.addEventListener("resize", updateMobileDesktopScale);
+    window.addEventListener("orientationchange", () => setTimeout(updateMobileDesktopScale, 120));
 
     const defaultData = {
       bgName: "",
@@ -670,6 +670,7 @@
       });
 
       grid.appendChild(fragment);
+      updateMobileDesktopScale();
     }
 
     function initDates() {
@@ -701,6 +702,7 @@
     document.fonts.ready.then(() => {
       applyColors();
       bgNameEl.style.transform = "translate(-50%, -50%)";
+      updateMobileDesktopScale();
     });
 
     fetchFromDatabase().then((hasNewData) => {
@@ -710,4 +712,5 @@
     });
   </script>
 </body>
-</html>       
+</html>
+        
