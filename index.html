@@ -175,13 +175,14 @@
       align-items: flex-end;
       justify-content: center;
       z-index: 2;
-      margin-bottom: 14px;
+     
       pointer-events: none;
+       margin-bottom: 20px;
     }
 
     .poster-frame .subject-wrapper img {
-      height: 100%;
-      margin-bottom: 12px;
+      height:  100% ;
+      margin-bottom: 20px;
       width: auto;
       max-width: none;
       object-fit: contain;
@@ -295,7 +296,6 @@
       gap: 1.25rem;
     }
 
-    /* Gallery 3:4 Ratio */
     .gallery-item {
       position: relative;
       aspect-ratio: 3 / 4;
@@ -330,7 +330,6 @@
     footer { text-align: center; padding: 0.75rem 0; }
     .copyright { font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Modal मध्ये 3:4 Ratio व स्क्रीनच्या आत पूर्ण फिट */
     .modal {
       position: fixed;
       inset: 0;
@@ -456,6 +455,7 @@
   <script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
+    const CACHE_KEY = "portfolio_site_data_v1";
 
     const defaultData = {
       bgName: "",
@@ -480,20 +480,59 @@
       }
     };
 
-    let siteData = structuredClone(defaultData);
+    function loadCachedData() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultData),
+          ...parsed,
+          colors: {
+            ...defaultData.colors,
+            ...(parsed.colors || {})
+          }
+        };
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    let siteData = loadCachedData();
 
     async function fetchFromDatabase() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?id=eq.main&select=payload`, {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?id=eq.main&select=payload`, {
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          cache: "no-store"
+        });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
+          const nextData = {
+            ...structuredClone(defaultData),
+            ...rows[0].payload,
+            colors: {
+              ...defaultData.colors,
+              ...(rows[0].payload.colors || {})
+            }
+          };
+          const changed = JSON.stringify(nextData) !== JSON.stringify(siteData);
+          siteData = nextData;
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(siteData));
+          } catch {
+            // Ignore storage quota errors
+          }
+          return changed;
         }
-      });
-      if (!res.ok) return;
-      const rows = await res.json();
-      if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
-        siteData = { ...defaultData, ...rows[0].payload };
+      } catch {
+        // Keep cached or default data if offline/error
       }
+      return false;
     }
 
     function applyColors() {
@@ -544,9 +583,14 @@
       document.getElementById("roleBottom").textContent = siteData.roleBottom;
 
       const wrap = document.getElementById("posterSubjectWrap");
-      wrap.innerHTML = siteData.posterImageUrl
-        ? `<img src="${siteData.posterImageUrl}" alt="" decoding="async" fetchpriority="high">`
-        : "";
+      const currentImg = wrap.querySelector("img");
+      if (siteData.posterImageUrl) {
+        if (!currentImg || currentImg.getAttribute("src") !== siteData.posterImageUrl) {
+          wrap.innerHTML = `<img src="${siteData.posterImageUrl}" alt="" decoding="async" fetchpriority="high">`;
+        }
+      } else {
+        wrap.innerHTML = "";
+      }
 
       document.getElementById("bioContent").textContent = siteData.bio;
       document.getElementById("galleryTitle").textContent = siteData.galleryTitle;
@@ -627,8 +671,18 @@
     });
 
     initDates();
-    await fetchFromDatabase();
     renderPage();
+
+    document.fonts.ready.then(() => {
+      applyColors();
+      bgNameEl.style.transform = "translate(-50%, -50%)";
+    });
+
+    fetchFromDatabase().then((hasNewData) => {
+      if (hasNewData) {
+        renderPage();
+      }
+    });
   </script>
 </body>
 </html>
