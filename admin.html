@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Personal Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sand-warm: #C1CDBA;
+      --sky-soft: #E2E8DD;
+      --nude-blush: #D8E2DC;
+      --cream-bg: #FAF9F6;
+      --text-dark: #2C3531;
+      --text-muted: #5C6B64;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(193, 205, 186, 0.55);
+      --shadow-soft: 0 20px 45px rgba(44, 53, 49, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2.5rem 1.25rem;
+      position: relative;
+    }
+
+    .bg-blobs {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; overflow: hidden; filter: blur(90px);
+    }
+
+    .blob {
+      position: absolute; border-radius: 50%;
+      opacity: 0.6;
+    }
+
+    .blob-1 { width: 400px; height: 400px; background: var(--sky-soft); top: -60px; left: -60px; }
+    .blob-2 { width: 450px; height: 450px; background: var(--sand-warm); bottom: -80px; right: -60px; }
+    .blob-3 { width: 340px; height: 340px; background: var(--nude-blush); top: 40%; left: 55%; }
+
+    .panel-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      width: 100%;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .login-box {
+      max-width: 400px;
+      margin-top: 4rem;
+    }
+
+    .editor-box {
+      max-width: 760px;
+      display: none;
+    }
+
+    .editor-box.active {
+      display: block;
+    }
+
+    .login-box.hidden {
+      display: none;
+    }
+
+    h2, h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--text-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      margin: 1rem 0 0.65rem;
+      color: var(--text-dark);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #C1CDBA;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+
+    .form-group input[readonly] {
+      background: #EEF2E6;
+      font-weight: 700;
+      cursor: not-allowed;
+    }
+
+    .poster-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .square-icon-thumb {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid #C1CDBA;
+      background: #EEF2E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .square-icon-thumb img,
+    .square-icon-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.6rem;
+    }
+
+    .color-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75rem;
+      gap: 0.25rem;
+    }
+
+    .color-item input[type="color"] {
+      width: 44px;
+      height: 34px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #FAF9F6;
+      border: 1px solid #E2E8DD;
+      border-radius: 12px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .order-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .order-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .order-btns {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      background: rgba(44, 53, 49, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.del {
+      background: rgba(220, 38, 38, 0.94);
+    }
+
+    .admin-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-save { background: #2C3531; color: #fff; }
+    .btn-cancel { background: #E2E8DD; color: #2C3531; }
+    .btn-danger { background: #dc2626; color: #fff; }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .color-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Admin Login Card -->
+  <div class="panel-box login-box" id="loginCard">
+    <h2>Admin Login</h2>
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label>Admin ID</label>
+        <input type="text" id="adminIdField" value="admin" readonly>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="adminPasswordField" required autocomplete="current-password">
+      </div>
+      <div class="admin-actions">
+        <a href="index.html" class="btn btn-cancel">Back to Portfolio</a>
+        <button type="submit" class="btn btn-save">Login</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Admin Editor Card -->
+  <div class="panel-box editor-box" id="editorCard">
+    <h3>Edit Website Content</h3>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Poster Big Text</label>
+        <input type="text" id="inBgName">
+      </div>
+      <div class="form-group">
+        <label>Poster Top Right Text</label>
+        <input type="text" id="inTopRight">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Poster Bottom Line 1</label>
+        <input type="text" id="inRoleTop">
+      </div>
+      <div class="form-group">
+        <label>Poster Bottom Line 2</label>
+        <input type="text" id="inRoleBottom">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Poster Subject Image</label>
+      <div class="poster-preview-row">
+        <div class="square-icon-thumb" id="posterSquareIcon"></div>
+        <input type="file" id="inPosterImage" accept="image/*">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Bio Text</label>
+      <textarea id="inBio" rows="3"></textarea>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Instagram URL</label>
+        <input type="url" id="inInsta">
+      </div>
+      <div class="form-group">
+        <label>Snapchat URL</label>
+        <input type="url" id="inSnap">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Threads URL</label>
+        <input type="url" id="inThreads">
+      </div>
+      <div class="form-group">
+        <label>Gallery Section Title</label>
+        <input type="text" id="inGalleryTitle">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Footer Copyright Text</label>
+      <input type="text" id="inFooterCopy">
+    </div>
+
+    <div class="form-group">
+      <label>Upload Multiple Photos & Videos (New items appear at the top)</label>
+      <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple>
+    </div>
+
+    <div class="form-group">
+      <h4>Arrange Gallery Positions</h4>
+      <div class="order-list" id="orderList"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Theme & Poster Colors</label>
+      <div class="color-grid">
+        <div class="color-item"><input type="color" id="inColBg"><span>Page BG</span></div>
+        <div class="color-item"><input type="color" id="inColSand"><span>Accent</span></div>
+        <div class="color-item"><input type="color" id="inColText"><span>Text</span></div>
+        <div class="color-item"><input type="color" id="inColPoster1"><span>Poster 1</span></div>
+        <div class="color-item"><input type="color" id="inColPoster2"><span>Poster 2</span></div>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <button type="button" class="btn btn-danger" id="adminLogoutBtn">Logout</button>
+      <a href="index.html" class="btn btn-cancel">View Site</a>
+      <button type="button" class="btn btn-save" id="saveDatabaseBtn">Save Permanently</button>
+    </div>
+  </div>
+
+ <script type="module">
+    const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
+    const BUCKET_NAME = "portfolio-images";
+    const ADMIN_PASSCODE = "Khush@l3012";
+
+    const defaultData = {
+      bgName: "",
+      topRight: "",
+      roleTop: "",
+      roleBottom: "",
+      posterImageUrl: "",
+      posterStoragePath: "",
+      bio: "",
+      insta: "",
+      snap: "",
+      threads: "",
+      galleryTitle: "",
+      footerCopy: "",
+      photos: [],
+      colors: {
+        bg: "#FAF9F6",
+        sand: "#C1CDBA",
+        text: "#2C3531",
+        poster1: "#C1CDBA",
+        poster2: "#E6D3A3"
+      }
+    };
+
+    let siteData = structuredClone(defaultData);
+    let isAdminLoggedIn = false;
+
+    async function fetchFromDatabase() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?id=eq.main&select=payload`, {
+        cache: "no-store",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
+        siteData = { ...defaultData, ...rows[0].payload };
+      }
+    }
+
+    async function saveToDatabase() {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "resolution=merge-duplicates"
+        },
+        body: JSON.stringify([{ id: "main", payload: siteData }])
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error("Database Save Error: " + txt);
+      }
+    }
+
+    async function uploadMediaFile(file, folder) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const storagePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${safeName}`;
+      const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_NAME}/${storagePath}`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": file.type || "application/octet-stream",
+          "x-upsert": "true"
+        },
+        body: file
+      });
+      if (!upRes.ok) {
+        const txt = await upRes.text();
+        throw new Error("Media Upload Error: " + txt);
+      }
+      const url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${storagePath}`;
+      const mediaType = file.type.startsWith("video/") ? "video" : "image";
+      return { url, storagePath, type: mediaType, name: file.name };
+    }
+
+    async function deleteMediaFromStorage(storagePath) {
+      if (storagePath) {
+        await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_NAME}/${storagePath}`, {
+          method: "DELETE",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+      }
+    }
+
+    function createSquareThumb(url, type, altText = "") {
+      const box = document.createElement("div");
+      box.className = "square-icon-thumb";
+      if (!url) {
+        box.innerHTML = `<span style="font-size:0.7rem;color:#5C6B64;">No Img</span>`;
+        return box;
+      }
+      if (type === "video") {
+        const vid = document.createElement("video");
+        vid.src = url;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        box.appendChild(vid);
+      } else {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = altText;
+        box.appendChild(img);
+      }
+      return box;
+    }
+
+    function renderPosterSquareIcon() {
+      const wrap = document.getElementById("posterSquareIcon");
+      wrap.innerHTML = "";
+      wrap.appendChild(createSquareThumb(siteData.posterImageUrl, "image", "Poster Subject"));
+    }
+
+    async function moveItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= siteData.photos.length) return;
+      const list = siteData.photos;
+      [list[index], list[target]] = [list[target], list[index]];
+      renderOrderList();
+      if (isAdminLoggedIn) {
+        await saveToDatabase();
+      }
+    }
+
+    async function deleteGalleryItem(item) {
+      if (!isAdminLoggedIn) return;
+      await deleteMediaFromStorage(item.storagePath);
+      siteData.photos = siteData.photos.filter(p => p.id !== item.id);
+      await saveToDatabase();
+      renderOrderList();
+    }
+
+    function renderOrderList() {
+      const listEl = document.getElementById("orderList");
+      listEl.innerHTML = "";
+      const items = siteData.photos || [];
+      if (!items.length) {
+        listEl.innerHTML = `<div style="font-size:0.82rem; color:#5C6B64;">No gallery items yet.</div>`;
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "order-row";
+
+        const left = document.createElement("div");
+        left.className = "order-left";
+
+        const thumb = createSquareThumb(item.url, item.type, item.name || "Media");
+
+        const label = document.createElement("span");
+        label.className = "order-label";
+        const tag = item.type === "video" ? "[VIDEO]" : "[PHOTO]";
+        label.textContent = `#${idx + 1} ${tag} ${item.name || "Media"}`;
+
+        left.appendChild(thumb);
+        left.appendChild(label);
+
+        const btns = document.createElement("div");
+        btns.className = "order-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "ctrl-btn";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => moveItem(idx, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "ctrl-btn";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === items.length - 1;
+        downBtn.addEventListener("click", () => moveItem(idx, 1));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "ctrl-btn del";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", async () => {
+          delBtn.textContent = "...";
+          await deleteGalleryItem(item);
+        });
+
+        btns.appendChild(upBtn);
+        btns.appendChild(downBtn);
+        btns.appendChild(delBtn);
+
+        row.appendChild(left);
+        row.appendChild(btns);
+        listEl.appendChild(row);
+      });
+    }
+
+    function openEditor() {
+      document.getElementById("inBgName").value = siteData.bgName;
+      document.getElementById("inTopRight").value = siteData.topRight;
+      document.getElementById("inRoleTop").value = siteData.roleTop;
+      document.getElementById("inRoleBottom").value = siteData.roleBottom;
+      document.getElementById("inBio").value = siteData.bio;
+      document.getElementById("inInsta").value = siteData.insta;
+      document.getElementById("inSnap").value = siteData.snap;
+      document.getElementById("inThreads").value = siteData.threads;
+      document.getElementById("inGalleryTitle").value = siteData.galleryTitle;
+      document.getElementById("inFooterCopy").value = siteData.footerCopy;
+      document.getElementById("inPosterImage").value = "";
+      document.getElementById("inGalleryFiles").value = "";
+
+      const c = siteData.colors || defaultData.colors;
+      document.getElementById("inColBg").value = c.bg;
+      document.getElementById("inColSand").value = c.sand;
+      document.getElementById("inColText").value = c.text;
+      document.getElementById("inColPoster1").value = c.poster1;
+      document.getElementById("inColPoster2").value = c.poster2;
+
+      renderPosterSquareIcon();
+      renderOrderList();
+
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("editorCard").classList.add("active");
+    }
+
+    document.getElementById("inPosterImage").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) {
+        renderPosterSquareIcon();
+        return;
+      }
+      const previewUrl = URL.createObjectURL(file);
+      const wrap = document.getElementById("posterSquareIcon");
+      wrap.innerHTML = "";
+      wrap.appendChild(createSquareThumb(previewUrl, "image", file.name));
+    });
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("adminPasswordField").value;
+      if (pass !== ADMIN_PASSCODE) {
+        alert("Invalid password");
+        return;
+      }
+      isAdminLoggedIn = true;
+      await fetchFromDatabase();
+      openEditor();
+    });
+
+    document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
+      if (!isAdminLoggedIn) return;
+      const btn = document.getElementById("saveDatabaseBtn");
+      btn.textContent = "Uploading & Saving...";
+      btn.disabled = true;
+
+      try {
+        siteData.bgName = document.getElementById("inBgName").value.trim();
+        siteData.topRight = document.getElementById("inTopRight").value.trim();
+        siteData.roleTop = document.getElementById("inRoleTop").value.trim();
+        siteData.roleBottom = document.getElementById("inRoleBottom").value.trim();
+        siteData.bio = document.getElementById("inBio").value.trim();
+        siteData.insta = document.getElementById("inInsta").value.trim();
+        siteData.snap = document.getElementById("inSnap").value.trim();
+        siteData.threads = document.getElementById("inThreads").value.trim();
+        siteData.galleryTitle = document.getElementById("inGalleryTitle").value.trim();
+        siteData.footerCopy = document.getElementById("inFooterCopy").value.trim();
+
+        siteData.colors = {
+          bg: document.getElementById("inColBg").value,
+          sand: document.getElementById("inColSand").value,
+          text: document.getElementById("inColText").value,
+          poster1: document.getElementById("inColPoster1").value,
+          poster2: document.getElementById("inColPoster2").value
+        };
+
+        const posterFile = document.getElementById("inPosterImage").files[0];
+        if (posterFile) {
+          if (siteData.posterStoragePath) await deleteMediaFromStorage(siteData.posterStoragePath);
+          const up = await uploadMediaFile(posterFile, "poster");
+          siteData.posterImageUrl = up.url;
+          siteData.posterStoragePath = up.storagePath;
+        }
+
+        const multiFiles = Array.from(document.getElementById("inGalleryFiles").files || []);
+        const uploadedBatch = [];
+        for (const file of multiFiles) {
+          const up = await uploadMediaFile(file, "gallery");
+          uploadedBatch.push({
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+            url: up.url,
+            storagePath: up.storagePath,
+            type: up.type,
+            name: up.name
+          });
+        }
+
+        if (uploadedBatch.length > 0) {
+          siteData.photos = [...uploadedBatch, ...(siteData.photos || [])];
+        }
+
+        await saveToDatabase();
+        document.getElementById("inPosterImage").value = "";
+        document.getElementById("inGalleryFiles").value = "";
+        renderPosterSquareIcon();
+        renderOrderList();
+        alert("Changes saved permanently.");
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.textContent = "Save Permanently";
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      isAdminLoggedIn = false;
+      document.getElementById("adminPasswordField").value = "";
+      document.getElementById("editorCard").classList.remove("active");
+      document.getElementById("loginCard").classList.remove("hidden");
+    });
+
+    await fetchFromDatabase();
+  </script>
+</body>
+</html>
