@@ -302,6 +302,7 @@
       gap: 1.25rem;
     }
 
+    /* Always visible so scaled mobile view never hides lower gallery images */
     .gallery-item {
       position: relative;
       aspect-ratio: 3 / 4;
@@ -310,16 +311,12 @@
       background: #EEF2E6;
       border: 3px solid var(--card-border);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-      opacity: 0;
-      transform: translateY(30px) scale(0.97);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.3s ease;
-      will-change: opacity, transform;
+      opacity: 1;
+      transform: none;
+      transition: box-shadow 0.3s ease;
       cursor: pointer;
     }
 
-    .gallery-item.reveal { opacity: 1; transform: translateY(0) scale(1); }
     .gallery-item:hover { box-shadow: 0 14px 28px rgba(160, 175, 155, 0.28); }
 
     .gallery-item img,
@@ -391,14 +388,13 @@
       z-index: 1010;
     }
 
-    /* Render exact 920px desktop layout scaled to fit phone screen */
     @media (max-width: 952px) {
       body {
         padding: 1.5rem 0;
         align-items: flex-start;
       }
       .mobile-scale-stage {
-        overflow: hidden;
+        overflow: visible;
         width: 100%;
       }
       .container.force-desktop-view {
@@ -453,7 +449,7 @@
     <span class="modal-close" id="modalClose">&times;</span>
     <div id="modalContent"></div>
   </div>
-<script type="module">
+  <script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const CACHE_KEY = "portfolio_site_data_v1";
@@ -468,10 +464,8 @@
         const scale = vw / DESKTOP_WIDTH;
         containerEl.classList.add("force-desktop-view");
         document.documentElement.style.setProperty("--mobile-scale", String(scale));
-        requestAnimationFrame(() => {
-          const rect = containerEl.getBoundingClientRect();
-          stageEl.style.height = `${Math.ceil(rect.height)}px`;
-        });
+        const unscaledHeight = containerEl.offsetHeight;
+        stageEl.style.height = `${Math.ceil(unscaledHeight * scale)}px`;
       } else {
         containerEl.classList.remove("force-desktop-view");
         document.documentElement.style.setProperty("--mobile-scale", "1");
@@ -480,7 +474,12 @@
     }
 
     window.addEventListener("resize", updateMobileDesktopScale);
-    window.addEventListener("orientationchange", () => setTimeout(updateMobileDesktopScale, 120));
+    window.addEventListener("orientationchange", () => setTimeout(updateMobileDesktopScale, 150));
+
+    const resizeObserver = new ResizeObserver(() => {
+      updateMobileDesktopScale();
+    });
+    resizeObserver.observe(containerEl);
 
     const defaultData = {
       bgName: "",
@@ -572,15 +571,6 @@
 
     const bgNameEl = document.getElementById("bgName");
 
-    const scrollObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => { entry.target.classList.add("reveal"); }, Math.min(index * 60, 300));
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px 120px 0px" });
-
     function openLightbox(item) {
       const box = document.getElementById("modalContent");
       box.innerHTML = "";
@@ -644,9 +634,9 @@
       const fragment = document.createDocumentFragment();
       grid.innerHTML = "";
 
-      (siteData.photos || []).forEach((itemData, idx) => {
+      (siteData.photos || []).forEach((itemData) => {
         const card = document.createElement("div");
-        card.className = "gallery-item";
+        card.className = "gallery-item reveal";
 
         if (itemData.type === "video") {
           const vid = document.createElement("video");
@@ -659,14 +649,14 @@
           const img = document.createElement("img");
           img.src = itemData.url;
           img.alt = "";
-          img.loading = idx < 2 ? "eager" : "lazy";
+          img.loading = "eager";
           img.decoding = "async";
+          img.addEventListener("load", updateMobileDesktopScale);
           img.addEventListener("click", () => openLightbox(itemData));
           card.appendChild(img);
         }
 
         fragment.appendChild(card);
-        scrollObserver.observe(card);
       });
 
       grid.appendChild(fragment);
@@ -713,4 +703,4 @@
   </script>
 </body>
 </html>
-        
+              
