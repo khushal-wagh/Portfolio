@@ -136,11 +136,18 @@
       position: absolute;
       top: 5.5%;
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(9px, 1.55vw, 16px);
+      font-size: clamp(13px, 1.8vw, 17px);
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       z-index: 3;
+    }
+
+    @supports (font-size: 1.9cqw) {
+      .poster-frame .top-left,
+      .poster-frame .top-right {
+        font-size: 1.9cqw;
+      }
     }
 
     .poster-frame .top-left { left: 3.6%; color: var(--poster-accent); }
@@ -208,30 +215,36 @@
 
     .poster-frame .bottom-left {
       position: absolute;
-      bottom: 11%;
+      bottom: 10.5%;
       left: 3.6%;
       z-index: 3;
-      line-height: 1.15;
+      line-height: 1.18;
       text-transform: uppercase;
       text-align: left;
     }
 
-    .poster-frame .bottom-left .role-top {
-      display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(9px, 1.75vw, 18px);
-      font-weight: 800;
-      color: var(--poster-accent);
-      letter-spacing: 0.03em;
-    }
-
+    .poster-frame .bottom-left .role-top,
     .poster-frame .bottom-left .role-bottom {
       display: block;
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(9px, 1.75vw, 18px);
+      font-size: clamp(14px, 2.05vw, 19px);
       font-weight: 800;
-      color: var(--poster-gold);
       letter-spacing: 0.03em;
+    }
+
+    @supports (font-size: 2.15cqw) {
+      .poster-frame .bottom-left .role-top,
+      .poster-frame .bottom-left .role-bottom {
+        font-size: 2.15cqw;
+      }
+    }
+
+    .poster-frame .bottom-left .role-top {
+      color: var(--poster-accent);
+    }
+
+    .poster-frame .bottom-left .role-bottom {
+      color: var(--poster-gold);
     }
 
     .bio {
@@ -448,13 +461,13 @@
     <span class="modal-close" id="modalClose">&times;</span>
     <div id="modalContent"></div>
   </div>
-<script type="module">
+  <script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const CACHE_KEY = "portfolio_site_data_v1";
 
     const DESKTOP_WIDTH = 920;
-    const SIDE_GAP_PX = 24; // 12px left + 12px right breathing space
+    const SIDE_GAP_PX = 24;
     const stageEl = document.getElementById("mobileScaleStage");
     const containerEl = document.getElementById("mainContainer");
 
@@ -704,6 +717,3 @@
   </script>
 </body>
 </html>
-
-    
-    
