@@ -114,7 +114,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 1.4rem;
+      gap: 1.5rem;
     }
 
     .poster-frame {
@@ -247,13 +247,14 @@
       color: var(--poster-gold);
     }
 
+    /* Larger, clearer Bio text */
     .bio {
       text-align: center;
-      max-width: 680px;
+      max-width: 710px;
       margin: 0 auto;
-      line-height: 1.75;
+      line-height: 1.82;
       color: var(--text-muted);
-      font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+      font-size: clamp(1.06rem, 1.55vw, 1.2rem);
       font-weight: 400;
       white-space: pre-line;
     }
@@ -261,20 +262,20 @@
     .social-links {
       display: flex;
       justify-content: center;
-      gap: 1.1rem;
-      margin-top: 0.35rem;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
     }
 
     .social-btn {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       border: 1px solid var(--card-border);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
       transition: all 0.3s ease;
@@ -290,11 +291,14 @@
       transform: translateY(-3px);
     }
 
+    /* Larger Gallery heading */
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      font-size: clamp(1.58rem, 2.55vw, 1.95rem);
+
+      font-weight: 700;
       color: var(--text-dark);
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.75rem;
       text-align: center;
       position: relative;
     }
@@ -302,11 +306,11 @@
     .section-title::after {
       content: '';
       display: block;
-      width: 55px;
-      height: 3px;
+      width: 65px;
+      height: 3.5px;
       background: var(--sand-warm);
       border-radius: 2px;
-      margin: 0.6rem auto 0;
+      margin: 0.65rem auto 0;
     }
 
     .gallery-grid {
@@ -342,8 +346,20 @@
 
     .gallery-item:hover img { transform: scale(1.03); }
 
-    footer { text-align: center; padding: 0.75rem 0; }
-    .copyright { font-size: 0.88rem; color: var(--text-muted); }
+    /* Larger Footer text */
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .copyright {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
     .modal {
       position: fixed;
@@ -461,7 +477,7 @@
     <span class="modal-close" id="modalClose">&times;</span>
     <div id="modalContent"></div>
   </div>
-  <script type="module">
+<script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const CACHE_KEY = "portfolio_site_data_v1";
