@@ -456,6 +456,75 @@
       background: #B91C1C;
     }
 
+    /* Update Logs Section */
+    .logs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-item {
+      background: #FAF9F6;
+      border: 1.5px solid #E2E8DD;
+      border-left: 4px solid #2C3531;
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      transition: var(--transition);
+    }
+
+    .log-item:hover {
+      background: #ffffff;
+      border-color: #C1CDBA;
+    }
+
+    .log-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .log-action-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #E2E8DD;
+      color: #2C3531;
+    }
+
+    .log-action-badge.delete {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .log-action-badge.upload {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .log-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .log-details {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
     /* Sticky Action Footer */
     .admin-actions {
       display: flex;
@@ -550,14 +619,13 @@
   </style>
 </head>
 <body>
-
-  <div class="bg-blobs">
+<div class="bg-blobs">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
   </div>
 
-  <!-- Admin Login Card -->
+  <!-- Admin Login Card (Default ID: admin, backed by Supabase Auth) -->
   <div class="panel-box login-box" id="loginCard">
     <h2 style="margin-bottom: 1.2rem;">Admin Login</h2>
     <form id="adminLoginForm">
@@ -567,11 +635,11 @@
       </div>
       <div class="form-group">
         <label>Password</label>
-        <input type="password" id="adminPasswordField" placeholder="Enter admin passcode" required autocomplete="current-password">
+        <input type="password" id="adminPasswordField" placeholder="Enter admin password" required autocomplete="current-password">
       </div>
       <div class="admin-actions" style="border:none; padding-top:0.5rem; margin-top:1rem;">
         <a href="index.html" class="btn btn-cancel">Back to Site</a>
-        <button type="submit" class="btn btn-save">Unlock Panel</button>
+        <button type="submit" class="btn btn-save" id="loginSubmitBtn">Unlock Panel</button>
       </div>
     </form>
   </div>
@@ -581,17 +649,18 @@
     <div class="editor-header">
       <div>
         <h3>Portfolio Studio</h3>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;">Manage content, media gallery, and theme hex colors</p>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;" id="lastUpdatedLabel">Manage content, media gallery, theme colors &amp; update logs</p>
       </div>
       <span class="status-badge" id="saveStatusBadge">All Changes Saved</span>
     </div>
 
     <!-- Navigation Tabs -->
     <div class="tabs-nav" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="tab-hero">Poster & Bio</button>
-      <button type="button" class="tab-btn" data-tab="tab-social">Social & Footer</button>
+      <button type="button" class="tab-btn active" data-tab="tab-hero">Poster &amp; Bio</button>
+      <button type="button" class="tab-btn" data-tab="tab-social">Social &amp; Footer</button>
       <button type="button" class="tab-btn" data-tab="tab-gallery">Media Gallery</button>
-      <button type="button" class="tab-btn" data-tab="tab-theme">Theme & Colors</button>
+      <button type="button" class="tab-btn" data-tab="tab-theme">Theme &amp; Colors</button>
+      <button type="button" class="tab-btn" data-tab="tab-logs">Update Logs</button>
     </div>
 
     <!-- TAB 1: Poster & Bio -->
@@ -599,22 +668,22 @@
       <div class="grid-2">
         <div class="form-group">
           <label>Poster Big Text</label>
-          <input type="text" id="inBgName" class="track-change" placeholder="e.g. KHUSHAL">
+          <input type="text" id="inBgName" class="track-change" placeholder="Name">
         </div>
         <div class="form-group">
           <label>Poster Top Right Text</label>
-          <input type="text" id="inTopRight" class="track-change" placeholder="e.g. PORTFOLIO 2026">
+          <input type="text" id="inTopRight" class="track-change" placeholder="Enter text">
         </div>
       </div>
 
       <div class="grid-2">
         <div class="form-group">
           <label>Poster Bottom Line 1</label>
-          <input type="text" id="inRoleTop" class="track-change" placeholder="e.g. CREATIVE DIRECTOR">
+          <input type="text" id="inRoleTop" class="track-change" placeholder="Enter text">
         </div>
         <div class="form-group">
           <label>Poster Bottom Line 2</label>
-          <input type="text" id="inRoleBottom" class="track-change" placeholder="e.g. VISUAL ARTIST">
+          <input type="text" id="inRoleBottom" class="track-change" placeholder="Enter text">
         </div>
       </div>
 
@@ -632,7 +701,7 @@
 
       <div class="form-group">
         <label>Bio Description</label>
-        <textarea id="inBio" rows="4" class="track-change" placeholder="Write a short introduction about yourself..."></textarea>
+        <textarea id="inBio" rows="4" class="track-change" placeholder="Bio"></textarea>
       </div>
     </div>
 
@@ -641,38 +710,38 @@
       <div class="grid-2">
         <div class="form-group">
           <label>Instagram URL</label>
-          <input type="url" id="inInsta" class="track-change" placeholder="https://instagram.com/username">
+          <input type="url" id="inInsta" class="track-change" placeholder="Instagram link">
         </div>
         <div class="form-group">
           <label>Snapchat URL</label>
-          <input type="url" id="inSnap" class="track-change" placeholder="https://snapchat.com/add/username">
+          <input type="url" id="inSnap" class="track-change" placeholder="Snapchat link">
         </div>
       </div>
 
       <div class="grid-2">
         <div class="form-group">
           <label>Threads URL</label>
-          <input type="url" id="inThreads" class="track-change" placeholder="https://threads.net/@username">
+          <input type="url" id="inThreads" class="track-change" placeholder="Threads link">
         </div>
         <div class="form-group">
           <label>Gallery Section Title</label>
-          <input type="text" id="inGalleryTitle" class="track-change" placeholder="e.g. Selected Works">
+          <input type="text" id="inGalleryTitle" class="track-change" placeholder="Title">
         </div>
       </div>
 
       <div class="form-group">
         <label>Footer Copyright Text</label>
-        <input type="text" id="inFooterCopy" class="track-change" placeholder="e.g. © 2026 All Rights Reserved">
+        <input type="text" id="inFooterCopy" class="track-change" placeholder="Footer text">
       </div>
     </div>
 
     <!-- TAB 3: Media Gallery -->
     <div class="tab-pane" id="tab-gallery">
       <div class="form-group">
-        <label>Upload Photos & Videos (New items appear at the top)</label>
+        <label>Upload Photos &amp; Videos (New items appear at the top)</label>
         <div class="file-dropzone" id="galleryDropzone">
           <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple class="track-change">
-          <div class="dropzone-text">Drag & drop photos or videos here, or click to browse</div>
+          <div class="dropzone-text">Drag &amp; drop photos or videos here, or click to browse</div>
           <div class="dropzone-sub" id="galleryQueueText">Multiple files supported (JPG, PNG, MP4, MOV)</div>
         </div>
       </div>
@@ -686,7 +755,7 @@
       </div>
     </div>
 
-<!-- TAB 4: Theme & Colors -->
+    <!-- TAB 4: Theme & Colors -->
     <div class="tab-pane" id="tab-theme">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
         <p style="font-size:0.84rem; color:var(--text-muted);">Pick a color or enter any valid 6-digit Hex code (e.g. <strong>#FAF9F6</strong>).</p>
@@ -736,6 +805,18 @@
       </div>
     </div>
 
+    <!-- TAB 5: Update Logs -->
+    <div class="tab-pane" id="tab-logs">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <p style="font-size:0.86rem; font-weight:700; color:var(--text-dark);">Recent Activity &amp; Update History</p>
+          <p style="font-size:0.78rem; color:var(--text-muted);">Tracks every save, media upload, reorder, and deletion with date &amp; time.</p>
+        </div>
+        <button type="button" class="btn btn-reset" id="clearLogsBtn">Clear Logs</button>
+      </div>
+      <div class="logs-list" id="logsList"></div>
+    </div>
+
     <!-- Bottom Actions -->
     <div class="admin-actions">
       <button type="button" class="btn btn-danger" id="adminLogoutBtn">Logout</button>
@@ -747,13 +828,20 @@
   </div>
 
   <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer">
+</div>
+<script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  <script type="module">
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const BUCKET_NAME = "portfolio-images";
-    const ADMIN_PASSCODE = "Khush@l3012";
+
+    // Set the email created in Supabase Dashboard -> Authentication -> Users
+    // Admin ID on screen remains "admin" by default
+    const ADMIN_EMAIL = "admin@portfolio.com";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const defaultData = {
       bgName: "",
@@ -769,6 +857,7 @@
       galleryTitle: "",
       footerCopy: "",
       photos: [],
+      updateLogs: [],
       colors: {
         bg: "#FAF9F6",
         sand: "#C1CDBA",
@@ -779,7 +868,7 @@
     };
 
     let siteData = structuredClone(defaultData);
-    let isAdminLoggedIn = false;
+    let currentSession = null;
     let hasUnsavedChanges = false;
     let draggedIndex = null;
 
@@ -798,6 +887,87 @@
       }, 3200);
     }
 
+    // Format Date & Time cleanly (IST / Local)
+    function formatTimestamp(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+      } catch {
+        return isoString;
+      }
+    }
+
+    // Record an Update Log entry inside siteData.updateLogs (keeps last 50 logs)
+    function addUpdateLog(action, type, details) {
+      if (!Array.isArray(siteData.updateLogs)) {
+        siteData.updateLogs = [];
+      }
+      siteData.updateLogs.unshift({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        action,
+        type, // "save" | "upload" | "delete" | "reorder"
+        details,
+        timestamp: new Date().toISOString(),
+        actor: "admin"
+      });
+      if (siteData.updateLogs.length > 50) {
+        siteData.updateLogs = siteData.updateLogs.slice(0, 50);
+      }
+    }
+
+    function renderLogsList() {
+      const listEl = document.getElementById("logsList");
+      const headerLabel = document.getElementById("lastUpdatedLabel");
+      const logs = siteData.updateLogs || [];
+
+      if (logs.length > 0) {
+        headerLabel.textContent = `Last updated: ${formatTimestamp(logs[0].timestamp)} (${logs[0].action})`;
+      } else {
+        headerLabel.textContent = "Manage content, media gallery, theme colors & update logs";
+      }
+
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!logs.length) {
+        listEl.innerHTML = `<div style="font-size:0.84rem; color:#5C6B64; padding:1.25rem; text-align:center; background:#FAF9F6; border-radius:12px;">No update logs recorded yet. Every save or media change will appear here.</div>`;
+        return;
+      }
+
+      logs.forEach((log) => {
+        const card = document.createElement("div");
+        card.className = "log-item";
+
+        const header = document.createElement("div");
+        header.className = "log-item-header";
+
+        const badge = document.createElement("span");
+        badge.className = `log-action-badge ${log.type === "delete" ? "delete" : log.type === "upload" ? "upload" : ""}`;
+        badge.textContent = log.action || "UPDATE";
+
+        const time = document.createElement("span");
+        time.className = "log-time";
+        time.textContent = formatTimestamp(log.timestamp);
+
+        header.append(badge, time);
+
+        const details = document.createElement("div");
+        details.className = "log-details";
+        details.textContent = log.details || "Portfolio content updated.";
+
+        card.append(header, details);
+        listEl.appendChild(card);
+      });
+    }
+
     // Unsaved Changes Badge
     function setUnsavedState(unsaved) {
       hasUnsavedChanges = unsaved;
@@ -812,7 +982,7 @@
     }
 
     window.addEventListener("beforeunload", (e) => {
-      if (hasUnsavedChanges && isAdminLoggedIn) {
+      if (hasUnsavedChanges && currentSession) {
         e.preventDefault();
         e.returnValue = "";
       }
@@ -842,7 +1012,6 @@
       return null;
     }
 
-    // Apply live theme preview to Admin Panel
     function applyLiveThemePreview() {
       const bg = document.getElementById("inColBg").value;
       const sand = document.getElementById("inColSand").value;
@@ -852,7 +1021,6 @@
       document.documentElement.style.setProperty("--text-dark", text);
     }
 
-    // Sync Color Picker <-> Hex Text Input
     function setupColorSync() {
       document.querySelectorAll('input[type="color"][data-hex-target]').forEach((picker) => {
         const hexInput = document.getElementById(picker.dataset.hexTarget);
@@ -894,7 +1062,6 @@
       document.getElementById(hexId).value = valid;
     }
 
-    // Reset Default Colors
     document.getElementById("resetColorsBtn").addEventListener("click", () => {
       const def = defaultData.colors;
       setColorField("inColBg", "hexColBg", def.bg);
@@ -907,73 +1074,70 @@
       showToast("Colors reset to default sage palette.");
     });
 
-    // Database & Storage Operations
+    // Database & Storage Operations via Authenticated Supabase Client (RLS Protected)
     async function fetchFromDatabase() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?id=eq.main&select=payload`, {
-        cache: "no-store",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-        }
-      });
-      if (!res.ok) return;
-      const rows = await res.json();
-      if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
-        siteData = { ...defaultData, ...rows[0].payload };
+      const { data, error } = await supabase
+        .from("portfolio_data")
+        .select("payload")
+        .eq("id", "main")
+        .maybeSingle();
+
+      if (error) {
+        showToast("Load error: " + error.message, true);
+        return;
+      }
+      if (data?.payload && Object.keys(data.payload).length > 0) {
+        siteData = {
+          ...structuredClone(defaultData),
+          ...data.payload,
+          updateLogs: Array.isArray(data.payload.updateLogs) ? data.payload.updateLogs : [],
+          colors: {
+            ...defaultData.colors,
+            ...(data.payload.colors || {})
+          }
+        };
       }
     }
 
     async function saveToDatabase() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?on_conflict=id`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          Prefer: "resolution=merge-duplicates"
-        },
-        body: JSON.stringify([{ id: "main", payload: siteData }])
-      });
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error("Database Save Error: " + txt);
+      const { error } = await supabase
+        .from("portfolio_data")
+        .upsert({ id: "main", payload: siteData }, { onConflict: "id" });
+
+      if (error) {
+        throw new Error("Database Save Error (RLS): " + error.message);
       }
     }
+
     async function uploadMediaFile(file, folder) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const storagePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${safeName}`;
-      const upRes = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_NAME}/${storagePath}`, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": file.type || "application/octet-stream",
-          "x-upsert": "true"
-        },
-        body: file
-      });
-      if (!upRes.ok) {
-        const txt = await upRes.text();
-        throw new Error("Media Upload Error: " + txt);
+
+      const { error } = await supabase.storage
+        .from(BUCKET_NAME)
+        .upload(storagePath, file, {
+          contentType: file.type || "application/octet-stream",
+          upsert: true
+        });
+
+      if (error) {
+        throw new Error("Media Upload Error (Storage Policy): " + error.message);
       }
-      const url = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/${storagePath}`;
+
+      const { data: pub } = supabase.storage.from(BUCKET_NAME).getPublicUrl(storagePath);
       const mediaType = file.type.startsWith("video/") ? "video" : "image";
-      return { url, storagePath, type: mediaType, name: file.name };
+      return { url: pub.publicUrl, storagePath, type: mediaType, name: file.name };
     }
 
     async function deleteMediaFromStorage(storagePath) {
       if (storagePath) {
-        await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_NAME}/${storagePath}`, {
-          method: "DELETE",
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-          }
-        });
+        const { error } = await supabase.storage.from(BUCKET_NAME).remove([storagePath]);
+        if (error) {
+          throw new Error("Storage Delete Error: " + error.message);
+        }
       }
     }
-
-    function createSquareThumb(url, type, altText = "") {
+function createSquareThumb(url, type, altText = "") {
       const box = document.createElement("div");
       box.className = "square-icon-thumb";
       if (!url) {
@@ -1008,19 +1172,39 @@
       const [movedItem] = list.splice(fromIndex, 1);
       list.splice(toIndex, 0, movedItem);
       renderOrderList();
-      if (isAdminLoggedIn) {
-        await saveToDatabase();
-        showToast("Gallery order updated.");
+      if (currentSession) {
+        try {
+          addUpdateLog(
+            "Gallery Reordered",
+            "reorder",
+            `Moved "${movedItem.name || "Media"}" from position #${fromIndex + 1} to #${toIndex + 1}.`
+          );
+          await saveToDatabase();
+          renderLogsList();
+          showToast("Gallery order updated.");
+        } catch (err) {
+          showToast(err.message, true);
+        }
       }
     }
 
     async function deleteGalleryItem(item) {
-      if (!isAdminLoggedIn) return;
-      await deleteMediaFromStorage(item.storagePath);
-      siteData.photos = siteData.photos.filter(p => p.id !== item.id);
-      await saveToDatabase();
-      renderOrderList();
-      showToast("Media item deleted.");
+      if (!currentSession) return;
+      try {
+        await deleteMediaFromStorage(item.storagePath);
+        siteData.photos = siteData.photos.filter(p => p.id !== item.id);
+        addUpdateLog(
+          "Media Deleted",
+          "delete",
+          `Removed ${item.type === "video" ? "video" : "photo"} "${item.name || "Media"}" from gallery.`
+        );
+        await saveToDatabase();
+        renderOrderList();
+        renderLogsList();
+        showToast("Media item deleted.");
+      } catch (err) {
+        showToast(err.message, true);
+      }
     }
 
     function renderOrderList() {
@@ -1040,7 +1224,6 @@
         row.className = "order-row";
         row.draggable = true;
 
-        // Drag and drop handlers
         row.addEventListener("dragstart", () => {
           draggedIndex = idx;
           row.classList.add("dragging");
@@ -1072,9 +1255,7 @@
         const tag = item.type === "video" ? "VIDEO" : "PHOTO";
         label.textContent = `#${idx + 1} [${tag}] ${item.name || "Media"}`;
 
-        left.appendChild(handle);
-        left.appendChild(thumb);
-        left.appendChild(label);
+        left.append(handle, thumb, label);
 
         const btns = document.createElement("div");
         btns.className = "order-btns";
@@ -1105,12 +1286,9 @@
           await deleteGalleryItem(item);
         });
 
-        btns.appendChild(upBtn);
-        btns.appendChild(downBtn);
-        btns.appendChild(delBtn);
+        btns.append(upBtn, downBtn, delBtn);
 
-        row.appendChild(left);
-        row.appendChild(btns);
+        row.append(left, btns);
         listEl.appendChild(row);
       });
     }
@@ -1141,18 +1319,17 @@
       applyLiveThemePreview();
       renderPosterSquareIcon();
       renderOrderList();
+      renderLogsList();
       setUnsavedState(false);
 
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("editorCard").classList.add("active");
     }
 
-    // Track changes across text inputs
     document.querySelectorAll(".track-change").forEach((el) => {
       el.addEventListener("input", () => setUnsavedState(true));
     });
 
-    // Poster image preview
     document.getElementById("inPosterImage").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       const label = document.getElementById("posterFileName");
@@ -1169,7 +1346,6 @@
       setUnsavedState(true);
     });
 
-    // Gallery files queue indicator
     document.getElementById("inGalleryFiles").addEventListener("change", (e) => {
       const count = e.target.files?.length || 0;
       const label = document.getElementById("galleryQueueText");
@@ -1179,46 +1355,109 @@
       if (count > 0) setUnsavedState(true);
     });
 
-    // Login Form Submit
+    // Clear Logs Button
+    document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+      if (!currentSession) return;
+      if (!confirm("Are you sure you want to clear all update logs?")) return;
+      try {
+        siteData.updateLogs = [];
+        await saveToDatabase();
+        renderLogsList();
+        showToast("Update logs cleared.");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    // Login Form Submit (Default ID: admin -> authenticates via Supabase Auth)
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pass = document.getElementById("adminPasswordField").value;
-      if (pass !== ADMIN_PASSCODE) {
-        showToast("Invalid password. Please try again.", true);
+      const loginBtn = document.getElementById("loginSubmitBtn");
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Unlocking...";
+
+      const password = document.getElementById("adminPasswordField").value;
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: ADMIN_EMAIL,
+        password
+      });
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = "Unlock Panel";
+
+      if (error) {
+        showToast("Invalid password or unauthorized user.", true);
         return;
       }
-      isAdminLoggedIn = true;
+
+      currentSession = data.session;
       await fetchFromDatabase();
       openEditor();
       showToast("Welcome back to Portfolio Studio.");
     });
 
-    // Save Button Handler
+    // Save Button Handler with Automatic Change Summary & Log Recording
     document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
-      if (!isAdminLoggedIn) return;
+      if (!currentSession) return;
       const btn = document.getElementById("saveDatabaseBtn");
       btn.textContent = "Saving...";
       btn.disabled = true;
 
       try {
-        siteData.bgName = document.getElementById("inBgName").value.trim();
-        siteData.topRight = document.getElementById("inTopRight").value.trim();
-        siteData.roleTop = document.getElementById("inRoleTop").value.trim();
-        siteData.roleBottom = document.getElementById("inRoleBottom").value.trim();
-        siteData.bio = document.getElementById("inBio").value.trim();
-        siteData.insta = document.getElementById("inInsta").value.trim();
-        siteData.snap = document.getElementById("inSnap").value.trim();
-        siteData.threads = document.getElementById("inThreads").value.trim();
-        siteData.galleryTitle = document.getElementById("inGalleryTitle").value.trim();
-        siteData.footerCopy = document.getElementById("inFooterCopy").value.trim();
+        const changes = [];
 
-        siteData.colors = {
+        const nextBgName = document.getElementById("inBgName").value.trim();
+        const nextTopRight = document.getElementById("inTopRight").value.trim();
+        const nextRoleTop = document.getElementById("inRoleTop").value.trim();
+        const nextRoleBottom = document.getElementById("inRoleBottom").value.trim();
+        const nextBio = document.getElementById("inBio").value.trim();
+        const nextInsta = document.getElementById("inInsta").value.trim();
+        const nextSnap = document.getElementById("inSnap").value.trim();
+        const nextThreads = document.getElementById("inThreads").value.trim();
+        const nextGalleryTitle = document.getElementById("inGalleryTitle").value.trim();
+        const nextFooterCopy = document.getElementById("inFooterCopy").value.trim();
+
+        const nextColors = {
           bg: document.getElementById("inColBg").value,
           sand: document.getElementById("inColSand").value,
           text: document.getElementById("inColText").value,
           poster1: document.getElementById("inColPoster1").value,
           poster2: document.getElementById("inColPoster2").value
         };
+
+        if (
+          nextBgName !== siteData.bgName ||
+          nextTopRight !== siteData.topRight ||
+          nextRoleTop !== siteData.roleTop ||
+          nextRoleBottom !== siteData.roleBottom
+        ) {
+          changes.push("Poster text");
+        }
+        if (nextBio !== siteData.bio) changes.push("Bio");
+        if (
+          nextInsta !== siteData.insta ||
+          nextSnap !== siteData.snap ||
+          nextThreads !== siteData.threads
+        ) {
+          changes.push("Social links");
+        }
+        if (nextGalleryTitle !== siteData.galleryTitle) changes.push("Gallery title");
+        if (nextFooterCopy !== siteData.footerCopy) changes.push("Footer text");
+        if (JSON.stringify(nextColors) !== JSON.stringify(siteData.colors)) {
+          changes.push("Theme colors");
+        }
+
+        siteData.bgName = nextBgName;
+        siteData.topRight = nextTopRight;
+        siteData.roleTop = nextRoleTop;
+        siteData.roleBottom = nextRoleBottom;
+        siteData.bio = nextBio;
+        siteData.insta = nextInsta;
+        siteData.snap = nextSnap;
+        siteData.threads = nextThreads;
+        siteData.galleryTitle = nextGalleryTitle;
+        siteData.footerCopy = nextFooterCopy;
+        siteData.colors = nextColors;
 
         const posterFile = document.getElementById("inPosterImage").files[0];
         if (posterFile) {
@@ -1227,6 +1466,7 @@
           const up = await uploadMediaFile(posterFile, "poster");
           siteData.posterImageUrl = up.url;
           siteData.posterStoragePath = up.storagePath;
+          changes.push(`Poster image (${posterFile.name})`);
         }
 
         const multiFiles = Array.from(document.getElementById("inGalleryFiles").files || []);
@@ -1245,7 +1485,15 @@
 
         if (uploadedBatch.length > 0) {
           siteData.photos = [...uploadedBatch, ...(siteData.photos || [])];
+          changes.push(`${uploadedBatch.length} new gallery ${uploadedBatch.length === 1 ? "item" : "items"}`);
         }
+
+        const logType = uploadedBatch.length > 0 || posterFile ? "upload" : "save";
+        const logSummary = changes.length > 0
+          ? `Updated: ${changes.join(", ")}.`
+          : "Saved portfolio settings.";
+
+        addUpdateLog("Changes Saved", logType, logSummary);
 
         btn.textContent = "Syncing Database...";
         await saveToDatabase();
@@ -1257,6 +1505,7 @@
 
         renderPosterSquareIcon();
         renderOrderList();
+        renderLogsList();
         setUnsavedState(false);
         showToast("All changes saved permanently!");
       } catch (err) {
@@ -1268,11 +1517,12 @@
     });
 
     // Logout Handler
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
       if (hasUnsavedChanges && !confirm("You have unsaved changes. Are you sure you want to logout?")) {
         return;
       }
-      isAdminLoggedIn = false;
+      await supabase.auth.signOut();
+      currentSession = null;
       setUnsavedState(false);
       document.getElementById("adminPasswordField").value = "";
       document.getElementById("editorCard").classList.remove("active");
@@ -1281,7 +1531,15 @@
     });
 
     setupColorSync();
-    await fetchFromDatabase();
+
+    // Auto-restore active Supabase session if already logged in
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      currentSession = session;
+      await fetchFromDatabase();
+      openEditor();
+    }
   </script>
 </body>
 </html>
+
