@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#FAF9F6">
   <title>Personal Portfolio</title>
 
   <link id="dynamic-favicon" rel="icon">
   <link id="dynamic-shortcut-icon" rel="shortcut icon">
   <link id="dynamic-apple-icon" rel="apple-touch-icon">
+  <link id="pwa-manifest-link" rel="manifest" href="portfolio-manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -476,7 +478,6 @@
       cursor: pointer;
       z-index: 1010;
     }
-
     @media (prefers-reduced-motion: no-preference) {
       :root {
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -584,7 +585,8 @@
         to   { opacity: 1; transform: translateY(0) scale(1); }
       }
     }
-        @media (max-width: 952px) {
+
+    @media (max-width: 952px) {
       body {
         padding: 1.5rem 0;
         align-items: flex-start;
@@ -649,6 +651,10 @@
 
 <script type="module">
     const CACHE_KEY = window.__CFG.cache;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    }
 
     const DESKTOP_WIDTH = 920;
     const SIDE_GAP_PX = 24;
@@ -765,6 +771,8 @@
       root.style.setProperty("--text-dark", c.text);
       root.style.setProperty("--poster-accent", c.poster1);
       root.style.setProperty("--poster-gold", c.poster2);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", c.bg || "#FAF9F6");
     }
 
     const bgNameEl = document.getElementById("bgName");
@@ -976,8 +984,7 @@
 
     initDates();
     renderPage();
-
-    document.fonts.ready.then(() => {
+      document.fonts.ready.then(() => {
       applyColors();
       bgNameEl.style.transform = "translate(-50%, -50%)";
       updateMobileDesktopScale();
