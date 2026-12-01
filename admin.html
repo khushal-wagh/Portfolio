@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF9F6">
   <title>Admin Login</title>
 
   <link id="admin-dynamic-favicon" rel="icon">
+  <link id="admin-pwa-manifest-link" rel="manifest" href="admin-manifest.json">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-  :root {
+    :root {
       --sand-warm: #C1CDBA;
       --sky-soft: #E2E8DD;
       --nude-blush: #D8E2DC;
@@ -561,8 +563,9 @@
       font-weight: 500;
       color: var(--text-dark);
       line-height: 1.45;
-      }
-          /* Sticky Action Footer */
+    }
+
+    /* Sticky Action Footer */
     .admin-actions {
       display: flex;
       justify-content: space-between;
@@ -635,9 +638,8 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-    }
-
-    .toast.error {
+        }
+       .toast.error {
       background: #DC2626;
     }
 
@@ -864,6 +866,7 @@
             <input type="text" id="hexColText" class="hex-text-input track-change" maxlength="7" placeholder="#2C3531" data-picker-target="inColText">
           </div>
         </div>
+
         <div class="color-card">
           <span class="color-card-title">Poster Gradient 1</span>
           <div class="color-input-wrapper">
@@ -949,6 +952,10 @@
 
     clearPersistedAuthStorage();
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+    }
+
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: {
         storage: ephemeralAuthStorage,
@@ -1024,7 +1031,7 @@
       }, 3200);
     }
 
-    // Format Date & Time cleanly (IST / Local)
+      // Format Date & Time cleanly (IST / Local)
     function formatTimestamp(isoString) {
       try {
         const d = new Date(isoString);
@@ -1178,6 +1185,7 @@
           }
           setUnsavedState(true);
         });
+
         hexInput.addEventListener("blur", () => {
           const validHex = normalizeHex(hexInput.value);
           if (validHex) {
@@ -1504,8 +1512,7 @@
 
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("editorCard").classList.add("active");
-    }
-
+        }
     document.querySelectorAll(".track-change").forEach((el) => {
       el.addEventListener("input", () => setUnsavedState(true));
     });
@@ -1517,8 +1524,8 @@
         label.textContent = "Supports PNG, JPG, WEBP";
         renderPosterSquareIcon();
         return;
-    }
-    label.textContent = `Selected: ${file.name}`;
+      }
+      label.textContent = `Selected: ${file.name}`;
       const previewUrl = URL.createObjectURL(file);
       const wrap = document.getElementById("posterSquareIcon");
       wrap.innerHTML = "";
@@ -1833,4 +1840,4 @@
     document.getElementById("loginCard").classList.remove("hidden");
   </script>
 </body>
-</html>  
+</html>
