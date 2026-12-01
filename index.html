@@ -5,20 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Personal Portfolio</title>
 
-  <script>
-    // Entrance animations only hide content when JS is running.
-    // The timeout is a safety net so the page can never stay hidden.
-    document.documentElement.classList.add("js");
-    setTimeout(function () {
-      document.documentElement.classList.add("is-ready");
-    }, 4000);
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://xgtvjawhkvjrctdoovyv.supabase.co" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    document.documentElement.classList.add("js");
+    // Safety net so the page can never stay hidden.
+    setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 1800);
+
+    // Start the data request and the poster download immediately,
+    // instead of waiting for CSS + the module script.
+    (function () {
+      var C = window.__CFG = {
+        url: "https://xgtvjawhkvjrctdoovyv.supabase.co",
+        key: "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo",
+        cache: "portfolio_site_data_v1"
+      };
+      try {
+        var d = JSON.parse(localStorage.getItem(C.cache) || "null");
+        if (d && d.posterImageUrl) {
+          var l = document.createElement("link");
+          l.rel = "preload"; l.as = "image"; l.href = d.posterImageUrl;
+          l.setAttribute("fetchpriority", "high");
+          document.head.appendChild(l);
+        }
+      } catch (e) {}
+      window.__dbPromise = fetch(C.url + "/rest/v1/portfolio_data?id=eq.main&select=payload", {
+        headers: { apikey: C.key, Authorization: "Bearer " + C.key },
+        cache: "no-store"
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })();
+  </script>
+
+  <!-- Only the weights actually used -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700&family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
+  <script>
+    // Download fonts now, not after text is rendered by JS.
+    window.__fontsPromise = Promise.all([
+      document.fonts.load("1em Anton", "A"),
+      document.fonts.load("800 1em Montserrat", "A"),
+      document.fonts.load("700 1em Cinzel", "A"),
+      document.fonts.load("400 1em 'Plus Jakarta Sans'", "A")
+    ]).catch(function () {});
+  </script>
+
+  <!-- Icons are non-critical: load without blocking first paint -->
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+  </noscript>
 
   <style>
     :root,
@@ -73,7 +111,6 @@
       inset: 0;
       z-index: -1;
       overflow: hidden;
-      filter: blur(90px);
       pointer-events: none;
     }
 
@@ -82,12 +119,12 @@
       border-radius: 50%;
       animation: float 14s infinite alternate ease-in-out;
       opacity: 0.65;
-      transition: background-color 0.5s ease;
+      will-change: transform;
     }
 
-    .blob-1 { width: 420px; height: 420px; background: var(--sky-soft); top: -60px; left: -60px; }
-    .blob-2 { width: 480px; height: 480px; background: var(--sand-warm); bottom: -100px; right: -60px; animation-delay: -5s; }
-    .blob-3 { width: 360px; height: 360px; background: var(--nude-blush); top: 40%; left: 55%; animation-delay: -9s; }
+    .blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, var(--sky-soft) 0%, transparent 68%); top: -60px; left: -60px; }
+    .blob-2 { width: 680px; height: 680px; background: radial-gradient(circle, var(--sand-warm) 0%, transparent 68%); bottom: -100px; right: -60px; animation-delay: -5s; }
+    .blob-3 { width: 520px; height: 520px; background: radial-gradient(circle, var(--nude-blush) 0%, transparent 68%); top: 40%; left: 55%; animation-delay: -9s; }
 
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
@@ -110,8 +147,6 @@
 
     .card {
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
       border-radius: 26px;
       padding: 2.25rem;
@@ -437,7 +472,7 @@
       z-index: 1010;
     }
 
-        /* ==========================================================
+    /* ==========================================================
        Initial loading animations
        Poster -> big typography name -> subject -> details -> posts
        ========================================================== */
@@ -468,7 +503,7 @@
       /* Poster image fades in once it has actually loaded */
       .subject-wrapper img {
         opacity: 0;
-        transition: opacity 0.7s var(--ease-out);
+        transition: opacity 0.3s ease-out;
       }
       .subject-wrapper img.is-loaded {
         opacity: 1;
@@ -476,46 +511,46 @@
 
       /* 2. Entrance animations, triggered by .is-ready */
       .is-ready .poster-frame {
-        animation: posterIn 1s var(--ease-out) 0.05s backwards;
+        animation: posterIn 0.45s var(--ease-out) backwards;
       }
 
       .is-ready .bg-typography {
-        animation: nameIn 1.25s var(--ease-out) 0.3s backwards;
+        animation: nameIn 0.6s var(--ease-out) 0.08s backwards;
       }
 
       .is-ready .subject-wrapper {
-        animation: subjectIn 1.15s var(--ease-out) 0.5s backwards;
+        animation: subjectIn 0.55s var(--ease-out) 0.12s backwards;
       }
 
       .is-ready .poster-frame .top-left,
       .is-ready .poster-frame .top-right,
       .is-ready .poster-frame .bottom-left {
-        animation: fadeUp 0.8s var(--ease-out) 0.9s backwards;
+        animation: fadeUp 0.45s var(--ease-out) 0.25s backwards;
       }
 
       .is-ready .bio {
-        animation: fadeUp 0.8s var(--ease-out) 1s backwards;
+        animation: fadeUp 0.45s var(--ease-out) 0.3s backwards;
       }
 
       .is-ready .social-links {
-        animation: fadeUp 0.8s var(--ease-out) 1.1s backwards;
+        animation: fadeUp 0.45s var(--ease-out) 0.35s backwards;
       }
 
       .is-ready .gallery-card {
-        animation: fadeIn 0.8s ease 0.85s backwards;
+        animation: fadeIn 0.4s ease 0.25s backwards;
       }
 
       .is-ready footer {
-        animation: fadeIn 0.8s ease 1.1s backwards;
+        animation: fadeIn 0.4s ease 0.35s backwards;
       }
 
       /* Posts: staggered by column, with extra delay during the first load */
       .gallery-item.reveal.in-view {
-        animation: itemIn 0.9s var(--ease-out) backwards;
-        animation-delay: calc(var(--col, 0) * 130ms);
+        animation: itemIn 0.5s var(--ease-out) backwards;
+        animation-delay: calc(var(--col, 0) * 70ms);
       }
       .is-intro .gallery-item.reveal.in-view {
-        animation-delay: calc(1s + var(--col, 0) * 130ms);
+        animation-delay: calc(0.35s + var(--col, 0) * 70ms);
       }
 
       @keyframes posterIn {
@@ -527,12 +562,10 @@
         from {
           opacity: 0;
           transform: translate(-50%, calc(-50% + 36px)) scale(0.94);
-          filter: blur(14px);
         }
         to {
           opacity: 1;
           transform: translate(-50%, -50%) scale(1);
-          filter: blur(0);
         }
       }
 
@@ -540,7 +573,6 @@
         from { opacity: 0; transform: translateX(-50%) translateY(7%) scale(0.98); }
         to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
       }
-
       @keyframes fadeUp {
         from { opacity: 0; transform: translateY(14px); }
         to   { opacity: 1; transform: translateY(0); }
@@ -574,6 +606,7 @@
         transform-origin: top center;
       }
     }
+  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
   </style>
 </head>
 <body>
@@ -620,9 +653,7 @@
   </div>
 
 <script type="module">
-   const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co"; 
-    const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo"; 
-    const CACHE_KEY = "portfolio_site_data_v1";
+    const CACHE_KEY = window.__CFG.cache;
 
     const DESKTOP_WIDTH = 920;
     const SIDE_GAP_PX = 24;
@@ -645,12 +676,16 @@
       }
     }
 
-    window.addEventListener("resize", updateMobileDesktopScale);
-    window.addEventListener("orientationchange", () => setTimeout(updateMobileDesktopScale, 150));
+    // Batch layout work into one frame to avoid repeated reflows
+    let scaleRaf = 0;
+    function scheduleScale() {
+      if (scaleRaf) return;
+      scaleRaf = requestAnimationFrame(() => { scaleRaf = 0; updateMobileDesktopScale(); });
+    }
+    window.addEventListener("resize", scheduleScale);
+    window.addEventListener("orientationchange", () => setTimeout(scheduleScale, 150));
 
-    const resizeObserver = new ResizeObserver(() => {
-      updateMobileDesktopScale();
-    });
+    const resizeObserver = new ResizeObserver(scheduleScale);
     resizeObserver.observe(containerEl);
 
     const defaultData = {
@@ -698,15 +733,8 @@
 
     async function fetchFromDatabase() {
       try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/portfolio_data?id=eq.main&select=payload`, {
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-          },
-          cache: "no-store"
-        });
-        if (!res.ok) return false;
-        const rows = await res.json();
+        const rows = await window.__dbPromise;
+        if (!rows) return false;
         if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
           const nextData = {
             ...structuredClone(defaultData),
@@ -801,18 +829,30 @@
       requestAnimationFrame(() => {
         root.classList.add("is-ready");
         watchReveals();
-        setTimeout(() => root.classList.remove("is-intro"), 2800);
+        setTimeout(() => root.classList.remove("is-intro"), 1200);
       });
     }
 
     function waitForPoster() {
       const img = document.querySelector("#posterSubjectWrap img");
-      if (!img || img.complete) return Promise.resolve();
+      if (!img) return Promise.resolve();
+      if (img.complete) return (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
       return new Promise((resolve) => {
         img.addEventListener("load", resolve, { once: true });
         img.addEventListener("error", resolve, { once: true });
       });
     }
+
+    let lastPhotosKey = null;
+
+    // Videos only fetch metadata when near the viewport
+    const mediaObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.preload = "metadata"; mediaObserver.unobserve(e.target); }
+          });
+        }, { rootMargin: "600px 0px" })
+      : null;
 
     function renderPage() {
       applyColors();
@@ -826,8 +866,14 @@
       const currentImg = wrap.querySelector("img");
       if (siteData.posterImageUrl) {
         if (!currentImg || currentImg.getAttribute("src") !== siteData.posterImageUrl) {
-          wrap.innerHTML = `<img src="${siteData.posterImageUrl}" alt="" decoding="async" fetchpriority="high">`;
-          markWhenLoaded(wrap.querySelector("img"));
+          const pimg = new Image();
+          pimg.alt = "";
+          pimg.decoding = "async";
+          pimg.fetchPriority = "high";
+          pimg.src = siteData.posterImageUrl;
+          wrap.innerHTML = "";
+          wrap.appendChild(pimg);
+          markWhenLoaded(pimg);
         }
       } else {
         wrap.innerHTML = "";
@@ -856,6 +902,10 @@
         }
       });
 
+      const photosKey = JSON.stringify(siteData.photos || []);
+      if (photosKey === lastPhotosKey) { updateMobileDesktopScale(); return; }
+      lastPhotosKey = photosKey;
+
       const grid = document.getElementById("galleryGrid");
       const fragment = document.createDocumentFragment();
       let galleryIndex = 0;
@@ -872,15 +922,18 @@
           vid.src = itemData.url;
           vid.controls = true;
           vid.playsInline = true;
-          vid.preload = "metadata";
+          const deferVid = mediaObserver && galleryIndex > 2;
+          vid.preload = deferVid ? "none" : "metadata";
+          if (deferVid) mediaObserver.observe(vid);
           card.appendChild(vid);
         } else {
           const img = document.createElement("img");
           img.src = itemData.url;
           img.alt = "";
-          img.loading = "eager";
+          const aboveFold = galleryIndex <= 2;
+          img.loading = aboveFold ? "eager" : "lazy";
+          img.fetchPriority = aboveFold ? "auto" : "low";
           img.decoding = "async";
-          img.addEventListener("load", updateMobileDesktopScale);
           img.addEventListener("click", () => openLightbox(itemData));
           card.appendChild(img);
         }
@@ -943,8 +996,8 @@
     const firstData = hadCache ? Promise.resolve() : dataFetch;
 
     Promise.race([
-      Promise.all([document.fonts.ready, firstData.then(waitForPoster)]),
-      new Promise((resolve) => setTimeout(resolve, 2500))
+      Promise.all([window.__fontsPromise, firstData.then(waitForPoster)]),
+      new Promise((resolve) => setTimeout(resolve, 1200))
     ]).then(revealPage, revealPage);
   </script>
 </body>
