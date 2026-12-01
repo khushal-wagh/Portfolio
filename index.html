@@ -5,15 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Personal Portfolio</title>
 
-  <link rel="icon" type="image/jpeg" href="/img1.jpeg">
-  <link rel="shortcut icon" href="/img1.jpeg">
-  <link rel="apple-touch-icon" href="/img1.jpeg">
+  <link id="dynamic-favicon" rel="icon">
+  <link id="dynamic-shortcut-icon" rel="shortcut icon">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://xgtvjawhkvjrctdoovyv.supabase.co" crossorigin>
 
   <script>
+    function applyDynamicFavicon(url) {
+      ["dynamic-favicon", "dynamic-shortcut-icon", "dynamic-apple-icon"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          if (url) {
+            el.setAttribute("href", url);
+          } else {
+            el.removeAttribute("href");
+          }
+          if (id === "dynamic-favicon") el.removeAttribute("type");
+        }
+      });
+    }
+
     document.documentElement.classList.add("js");
     // Safety net so the page can never stay hidden.
     setTimeout(function () { document.documentElement.classList.add("is-ready"); }, 1800);
@@ -28,11 +42,14 @@
       };
       try {
         var d = JSON.parse(localStorage.getItem(C.cache) || "null");
-        if (d && d.posterImageUrl) {
-          var l = document.createElement("link");
-          l.rel = "preload"; l.as = "image"; l.href = d.posterImageUrl;
-          l.setAttribute("fetchpriority", "high");
-          document.head.appendChild(l);
+        if (d) {
+          applyDynamicFavicon(d.faviconUrl || "");
+          if (d.posterImageUrl) {
+            var l = document.createElement("link");
+            l.rel = "preload"; l.as = "image"; l.href = d.posterImageUrl;
+            l.setAttribute("fetchpriority", "high");
+            document.head.appendChild(l);
+          }
         }
       } catch (e) {}
       window.__dbPromise = fetch(C.url + "/rest/v1/portfolio_data?id=eq.main&select=payload", {
@@ -295,7 +312,6 @@
       color: var(--poster-gold);
     }
 
-    /* Larger, clearer Bio text */
     .bio {
       text-align: center;
       max-width: 710px;
@@ -339,29 +355,15 @@
       transform: translateY(-3px);
     }
 
-    /* Larger Gallery heading 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.58rem, 2.55vw, 1.95rem);
-
+      font-size: clamp(2.1rem, 3.5vw, 2.85rem); 
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 1.75rem;
       text-align: center;
       position: relative;
     }
-    */
-    /* Larger Gallery heading */
-.section-title {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(2.1rem, 3.5vw, 2.85rem); 
-  font-weight: 700;
-  color: var(--text-dark);
-  margin-bottom: 1.75rem;
-  text-align: center;
-  position: relative;
-}
-
 
     .section-title::after {
       content: '';
@@ -406,7 +408,6 @@
 
     .gallery-item:hover img { transform: scale(1.03); }
 
-    /* Larger Footer text */
     footer {
       text-align: center;
       padding: 1rem 0;
@@ -476,16 +477,11 @@
       z-index: 1010;
     }
 
-    /* ==========================================================
-       Initial loading animations
-       Poster -> big typography name -> subject -> details -> posts
-       ========================================================== */
     @media (prefers-reduced-motion: no-preference) {
       :root {
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      /* 1. Hidden state until the page is ready (fonts + data + poster image) */
       .js:not(.is-ready) .poster-frame,
       .js:not(.is-ready) .poster-frame .top-left,
       .js:not(.is-ready) .poster-frame .top-right,
@@ -499,12 +495,10 @@
         opacity: 0;
       }
 
-      /* Posts stay hidden until they scroll into view */
       .js .gallery-item.reveal:not(.in-view) {
         opacity: 0;
       }
 
-      /* Poster image fades in once it has actually loaded */
       .subject-wrapper img {
         opacity: 0;
         transition: opacity 0.3s ease-out;
@@ -513,7 +507,6 @@
         opacity: 1;
       }
 
-      /* 2. Entrance animations, triggered by .is-ready */
       .is-ready .poster-frame {
         animation: posterIn 0.45s var(--ease-out) backwards;
       }
@@ -548,7 +541,6 @@
         animation: fadeIn 0.4s ease 0.35s backwards;
       }
 
-      /* Posts: staggered by column, with extra delay during the first load */
       .gallery-item.reveal.in-view {
         animation: itemIn 0.5s var(--ease-out) backwards;
         animation-delay: calc(var(--col, 0) * 70ms);
@@ -572,7 +564,7 @@
           transform: translate(-50%, -50%) scale(1);
         }
       }
-@keyframes subjectIn {
+      @keyframes subjectIn {
         from { opacity: 0; transform: translateX(-50%) translateY(7%) scale(0.98); }
         to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
       }
@@ -592,8 +584,7 @@
         to   { opacity: 1; transform: translateY(0) scale(1); }
       }
     }
-
-    @media (max-width: 952px) {
+        @media (max-width: 952px) {
       body {
         padding: 1.5rem 0;
         align-items: flex-start;
@@ -610,7 +601,7 @@
         transform-origin: top center;
       }
     }
-  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
   </style>
 </head>
 <body>
@@ -680,7 +671,6 @@
       }
     }
 
-    // Batch layout work into one frame to avoid repeated reflows
     let scaleRaf = 0;
     function scheduleScale() {
       if (scaleRaf) return;
@@ -699,6 +689,10 @@
       roleBottom: "",
       posterImageUrl: "",
       posterStoragePath: "",
+      faviconUrl: "",
+      faviconStoragePath: "",
+      adminFaviconUrl: "",
+      adminFaviconStoragePath: "",
       bio: "",
       insta: "",
       snap: "",
@@ -806,7 +800,6 @@
       img.addEventListener("error", done, { once: true });
     }
 
-    // Reveal posts as they scroll into view (only after the intro has started)
     const revealObserver = "IntersectionObserver" in window
       ? new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -849,7 +842,6 @@
 
     let lastPhotosKey = null;
 
-    // Videos only fetch metadata when near the viewport
     const mediaObserver = "IntersectionObserver" in window
       ? new IntersectionObserver((entries) => {
           entries.forEach((e) => {
@@ -860,6 +852,8 @@
 
     function renderPage() {
       applyColors();
+
+      window.applyDynamicFavicon(siteData.faviconUrl || "");
 
       bgNameEl.textContent = siteData.bgName;
       document.getElementById("posterTopRight").textContent = siteData.topRight;
@@ -995,8 +989,6 @@
       }
     });
 
-    // With cached data we can animate right away; on a first visit wait for the
-    // database so the animation plays on real content instead of an empty page.
     const firstData = hadCache ? Promise.resolve() : dataFetch;
 
     Promise.race([
