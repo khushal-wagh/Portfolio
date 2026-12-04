@@ -57,7 +57,10 @@
       window.__dbPromise = fetch(C.url + "/rest/v1/portfolio_data?id=eq.main&select=payload", {
         headers: { apikey: C.key, Authorization: "Bearer " + C.key },
         cache: "no-store"
-      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      }).then(function (r) {
+        if (!r.ok) return null;
+        return r.json().then(function (rows) { return Array.isArray(rows) ? rows : null; });
+      }).catch(function () { return null; });
     })();
   </script>
 
@@ -72,7 +75,6 @@
       document.fonts.load("400 1em 'Plus Jakarta Sans'", "A")
     ]).catch(function () {});
   </script>
-
   <!-- Icons are non-critical: load without blocking first paint -->
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -113,15 +115,15 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    html, body {
-      width: 100%;
-      overflow-x: hidden;
-    }
+    html, body { width: 100%; }
+    html { overflow-x: hidden; }
+    body { overflow-x: clip; }
 
     body {
       background-color: var(--cream-bg);
       color: var(--text-dark);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -229,6 +231,7 @@
       width: 96%;
       text-align: center;
       font-family: 'Anton', sans-serif;
+      font-weight: 400;
       font-size: clamp(64px, 23.5vw, 242px);
       line-height: 0.88;
       letter-spacing: 0.015em;
@@ -257,12 +260,11 @@
       justify-content: center;
       z-index: 2;
       pointer-events: none;
-      margin-bottom: 20px;
+      margin-bottom: 35px;
     }
 
     .poster-frame .subject-wrapper img {
       height: 100%;
-      margin-bottom: 20px;
       width: auto;
       max-width: none;
       object-fit: contain;
@@ -359,7 +361,7 @@
 
     .section-title {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.1rem, 3.5vw, 2.85rem); 
+      font-size: clamp(2.1rem, 3.5vw, 2.85rem);
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 1.75rem;
@@ -410,6 +412,32 @@
 
     .gallery-item:hover img { transform: scale(1.03); }
 
+    .video-expand-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(44, 53, 49, 0.78);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .video-expand-btn:hover {
+      background: rgba(44, 53, 49, 0.95);
+      transform: scale(1.06);
+    }
+
     footer {
       text-align: center;
       padding: 1rem 0;
@@ -431,17 +459,20 @@
       height: 100%;
       background: rgba(25, 32, 38, 0.9);
       backdrop-filter: blur(8px);
-      display: none;
+      display: flex;
+      visibility: hidden;
+      pointer-events: none;
       justify-content: center;
       align-items: center;
       overflow: hidden;
       z-index: 1000;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, visibility 0.25s;
     }
 
     .modal.active {
-      display: flex;
+      visibility: visible;
+      pointer-events: auto;
       opacity: 1;
     }
 
@@ -458,26 +489,32 @@
     #modalContent img,
     #modalContent video {
       display: block;
-      aspect-ratio: 3 / 4;
       width: auto;
       height: auto;
-      max-width: min(88vw, calc((100vh - 96px) * 0.75));
-      max-height: min(calc(100vh - 96px), calc(88vw * 1.3333));
-      object-fit: cover;
+      max-width: 92vw;
+      max-height: calc(100vh - 96px);
+      object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
     .modal-close {
       position: fixed;
       top: 14px;
       right: 22px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
       color: #ffffff;
       font-size: 2.3rem;
       line-height: 1;
       cursor: pointer;
       z-index: 1010;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     @media (prefers-reduced-motion: no-preference) {
       :root {
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -586,7 +623,7 @@
       }
     }
 
-    @media (max-width: 952px) {
+    @media (max-width: 920px) {
       body {
         padding: 1.5rem 0;
         align-items: flex-start;
@@ -627,7 +664,6 @@
             <span class="role-bottom" id="roleBottom"></span>
           </div>
         </div>
-
         <div class="bio" id="bioContent"></div>
         <div class="social-links" id="socialLinks"></div>
       </div>
@@ -644,8 +680,8 @@
     </div>
   </div>
 
-  <div class="modal" id="modal">
-    <span class="modal-close" id="modalClose">&times;</span>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Media preview">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close preview">&times;</button>
     <div id="modalContent"></div>
   </div>
 
@@ -739,13 +775,15 @@
       try {
         const rows = await window.__dbPromise;
         if (!rows) return false;
-        if (rows[0]?.payload && Object.keys(rows[0].payload).length > 0) {
+        const payload = rows[0]?.payload;
+        if (payload && typeof payload === "object" && !Array.isArray(payload) && Object.keys(payload).length > 0) {
           const nextData = {
             ...structuredClone(defaultData),
-            ...rows[0].payload,
+            ...payload,
+            photos: Array.isArray(payload.photos) ? payload.photos.filter(item => item && typeof item.url === "string") : [],
             colors: {
               ...defaultData.colors,
-              ...(rows[0].payload.colors || {})
+              ...(payload.colors && typeof payload.colors === "object" && !Array.isArray(payload.colors) ? payload.colors : {})
             }
           };
           const changed = JSON.stringify(nextData) !== JSON.stringify(siteData);
@@ -776,6 +814,19 @@
     }
 
     const bgNameEl = document.getElementById("bgName");
+    const modal = document.getElementById("modal");
+
+    function closeLightbox() {
+      const box = document.getElementById("modalContent");
+      const activeVid = box.querySelector("video");
+      if (activeVid) {
+        activeVid.pause();
+        activeVid.removeAttribute("src");
+        activeVid.load();
+      }
+      box.innerHTML = "";
+      modal.classList.remove("active");
+    }
 
     function openLightbox(item) {
       const box = document.getElementById("modalContent");
@@ -785,6 +836,7 @@
         vid.src = item.url;
         vid.controls = true;
         vid.autoplay = true;
+        vid.playsInline = true;
         box.appendChild(vid);
       } else {
         const img = document.createElement("img");
@@ -792,7 +844,7 @@
         img.alt = "";
         box.appendChild(img);
       }
-      document.getElementById("modal").classList.add("active");
+      modal.classList.add("active");
     }
 
     let pageReady = false;
@@ -897,9 +949,11 @@
         { url: siteData.threads, icon: "fa-brands fa-threads", label: "Threads" }
       ];
       socials.forEach(s => {
-        if (s.url) {
+        const href = safeUrl(s.url);
+        if (href) {
           const a = document.createElement("a");
-          a.href = s.url;
+          a.href = href;
+          a.rel = "noopener noreferrer";
           a.target = "_blank";
           a.className = "social-btn";
           a.setAttribute("aria-label", s.label);
@@ -921,6 +975,9 @@
         const card = document.createElement("div");
         card.className = "gallery-item reveal";
         card.style.setProperty("--col", String(galleryIndex % 2));
+
+       const aboveFold = galleryIndex < 2;
+        const deferVid = mediaObserver && galleryIndex >= 2;
         galleryIndex++;
 
         if (itemData.type === "video") {
@@ -928,19 +985,30 @@
           vid.src = itemData.url;
           vid.controls = true;
           vid.playsInline = true;
-          const deferVid = mediaObserver && galleryIndex > 2;
           vid.preload = deferVid ? "none" : "metadata";
           if (deferVid) mediaObserver.observe(vid);
           card.appendChild(vid);
+
+          const expandBtn = document.createElement("button");
+          expandBtn.type = "button";
+          expandBtn.className = "video-expand-btn";
+          expandBtn.title = "Open video in lightbox";
+          expandBtn.setAttribute("aria-label", "Open video in lightbox");
+          expandBtn.innerHTML = "&#x26F6;";
+          expandBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            vid.pause();
+            openLightbox(itemData);
+          });
+          card.appendChild(expandBtn);
         } else {
           const img = document.createElement("img");
           img.src = itemData.url;
           img.alt = "";
-          const aboveFold = galleryIndex <= 2;
           img.loading = aboveFold ? "eager" : "lazy";
           img.fetchPriority = aboveFold ? "auto" : "low";
           img.decoding = "async";
-          img.addEventListener("click", () => openLightbox(itemData));
+          card.addEventListener("click", () => openLightbox(itemData));
           card.appendChild(img);
         }
 
@@ -950,6 +1018,13 @@
       grid.appendChild(fragment);
       if (pageReady) watchReveals();
       updateMobileDesktopScale();
+    }
+
+    function safeUrl(u) {
+      u = String(u || "").trim();
+      if (!u) return "";
+      if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+      try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; }
     }
 
     function initDates() {
@@ -963,15 +1038,16 @@
       });
     }
 
-    const modal = document.getElementById("modal");
-    document.getElementById("modalClose").addEventListener("click", () => {
-      document.getElementById("modalContent").innerHTML = "";
-      modal.classList.remove("active");
-    });
+    document.getElementById("modalClose").addEventListener("click", closeLightbox);
     modal.addEventListener("click", (e) => {
       if (e.target === modal || e.target === document.getElementById("modalContent")) {
-        document.getElementById("modalContent").innerHTML = "";
-        modal.classList.remove("active");
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("active")) {
+        closeLightbox();
       }
     });
 
@@ -984,7 +1060,8 @@
 
     initDates();
     renderPage();
-      document.fonts.ready.then(() => {
+
+    document.fonts.ready.then(() => {
       applyColors();
       bgNameEl.style.transform = "translate(-50%, -50%)";
       updateMobileDesktopScale();
