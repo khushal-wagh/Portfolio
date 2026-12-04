@@ -2,9 +2,10 @@
 <html lang="en" data-theme="sage">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FAF9F6">
-  <title>Admin Login</title>
+  <title>Admin Panel - Personal Portfolio</title>
 
   <link id="admin-dynamic-favicon" rel="icon">
   <link id="admin-pwa-manifest-link" rel="manifest" href="admin-manifest.json">
@@ -26,7 +27,7 @@
       --shadow-soft: 0 20px 45px rgba(44, 53, 49, 0.12);
       --radius-lg: 24px;
       --radius-md: 12px;
-      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -40,14 +41,10 @@
       background-color: var(--cream-bg);
       color: var(--text-dark);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
       padding: 2rem 1.25rem 5rem;
       position: relative;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
-
     .bg-blobs {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -74,41 +71,79 @@
       border-radius: var(--radius-lg);
       padding: 2rem;
       box-shadow: var(--shadow-soft);
-      animation: fadeUp 0.4s ease forwards;
+      animation: fadeUp 0.35s ease forwards;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Login View */
     .login-box {
       max-width: 420px;
-      margin-top: 4rem;
-    }
-
-    .editor-box {
-      max-width: 840px;
-      display: none;
-    }
-
-    .editor-box.active {
-      display: block;
+      margin: 4rem auto 0;
     }
 
     .login-box.hidden {
       display: none;
     }
 
-    .editor-header {
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--text-dark);
+      border: 1px solid var(--card-border);
+    }
+
+    .login-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+      line-height: 1.45;
+    }
+
+    /* Studio Workspace Layout */
+    .editor-box {
+      max-width: 980px;
+      margin: 0 auto;
+      display: none;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .editor-box.active {
+      display: block;
+    }
+
+    .studio-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      padding-bottom: 1.25rem;
+      padding: 1.5rem 2rem;
+      background: rgba(250, 249, 246, 0.85);
       border-bottom: 1px solid var(--card-border);
-      margin-bottom: 1.25rem;
+    }
+
+    .studio-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
     h2, h3 {
@@ -117,7 +152,7 @@
     }
 
     .status-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 0.35rem 0.8rem;
       border-radius: 99px;
@@ -132,45 +167,86 @@
       box-shadow: 0 0 0 1px #F59E0B;
     }
 
-    /* Navigation Tabs */
+    /* Two-Column Workspace Shell */
+    .studio-body {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 480px;
+    }
+
     .tabs-nav {
       display: flex;
-      gap: 0.5rem;
-      background: rgba(226, 232, 221, 0.55);
-      padding: 0.4rem;
-      border-radius: 14px;
-      margin-bottom: 1.5rem;
-      overflow-x: auto;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.25rem;
+      background: rgba(226, 232, 221, 0.38);
+      border-right: 1px solid var(--card-border);
     }
 
     .tab-btn {
-      flex: 1;
-      white-space: nowrap;
-      padding: 0.65rem 1rem;
-      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid transparent;
       background: transparent;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
       transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .tab-btn:hover {
       color: var(--text-dark);
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.65);
     }
 
     .tab-btn.active {
       background: #ffffff;
       color: var(--text-dark);
-      box-shadow: 0 4px 12px rgba(44, 53, 49, 0.08);
+      border-color: var(--card-border);
+      box-shadow: 0 4px 12px rgba(44, 53, 49, 0.06);
+    }
+
+    .tab-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      background: #EEF2E6;
+      color: var(--text-dark);
+    }
+
+    .studio-content {
+      padding: 1.75rem 2rem;
+      min-width: 0;
+    }
+
+    .pane-header {
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(193, 205, 186, 0.45);
+    }
+
+    .pane-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .pane-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
     }
 
     .tab-pane {
       display: none;
-      animation: fadePane 0.25s ease;
+      animation: fadePane 0.22s ease;
     }
 
     .tab-pane.active {
@@ -178,13 +254,34 @@
     }
 
     @keyframes fadePane {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .form-group {
+    .section-card {
+      background: #FAF9F6;
+      border: 1.5px solid #E2E8DD;
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
       margin-bottom: 1.15rem;
+    }
+
+    .section-card-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
       text-align: left;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     .form-group label {
@@ -226,9 +323,9 @@
     .file-dropzone {
       border: 2px dashed #A8B89F;
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 1.15rem;
       text-align: center;
-      background: rgba(250, 249, 246, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       cursor: pointer;
       transition: var(--transition);
       position: relative;
@@ -267,11 +364,11 @@
     }
 
     .square-icon-thumb {
-      width: 56px;
-      height: 56px;
-      min-width: 56px;
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
       aspect-ratio: 1 / 1;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1.5px solid #C1CDBA;
       background: #EEF2E6;
@@ -334,7 +431,7 @@
     /* Color & Hex Picker Cards */
     .color-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 0.85rem;
     }
 
@@ -342,15 +439,16 @@
       background: #FAF9F6;
       border: 1.5px solid #E2E8DD;
       border-radius: 14px;
-      padding: 0.75rem;
+      padding: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
       transition: var(--transition);
     }
 
     .color-card:hover {
       border-color: #C1CDBA;
+      background: #ffffff;
     }
 
     .color-card-title {
@@ -419,7 +517,7 @@
       background: #FAF9F6;
       border: 1.5px solid #E2E8DD;
       border-radius: 14px;
-      padding: 0.55rem 0.8rem;
+      padding: 0.55rem 0.85rem;
       font-size: 0.85rem;
       cursor: grab;
       transition: var(--transition);
@@ -565,16 +663,22 @@
       line-height: 1.45;
     }
 
-    /* Sticky Action Footer */
+    /* Action Bar */
     .admin-actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-top: 1.75rem;
-      padding-top: 1.25rem;
+      padding: 1.2rem 2rem;
+      background: rgba(250, 249, 246, 0.85);
       border-top: 1px solid var(--card-border);
+    }
+    .login-actions {
+      padding: 0.5rem 0 0;
+      margin-top: 1rem;
+      background: transparent;
+      border-top: none;
     }
 
     .action-group-right {
@@ -612,7 +716,7 @@
     .btn-danger { background: #FEE2E2; color: #DC2626; }
     .btn-danger:hover { background: #FECACA; }
 
-    .btn-reset { background: transparent; border: 1px solid #C1CDBA; color: #2C3531; font-size: 0.8rem; padding: 0.45rem 0.85rem; }
+    .btn-reset { background: #ffffff; border: 1px solid #C1CDBA; color: #2C3531; font-size: 0.8rem; padding: 0.45rem 0.85rem; }
     .btn-reset:hover { background: #EEF2E6; }
 
     /* Toast Notification */
@@ -638,8 +742,9 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-        }
-       .toast.error {
+    }
+
+    .toast.error {
       background: #DC2626;
     }
 
@@ -648,9 +753,34 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
+    @media (max-width: 780px) {
+      .studio-body {
+        grid-template-columns: 1fr;
+      }
+      .tabs-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        padding: 0.75rem 1rem;
+      }
+      .tab-btn {
+        width: auto;
+        white-space: nowrap;
+        gap: 0.45rem;
+      }
+      .studio-content {
+        padding: 1.35rem;
+      }
+      .studio-topbar,
+      .admin-actions {
+        padding: 1.15rem 1.35rem;
+      }
+    }
+
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .panel-box { padding: 1.35rem; }
+      .login-box { padding: 1.35rem; margin-top: 2rem; }
       .admin-actions { flex-direction: column; align-items: stretch; }
       .action-group-right { justify-content: stretch; }
       .action-group-right .btn { flex: 1; }
@@ -667,17 +797,21 @@
 
   <!-- Admin Login Card (Default ID: admin, backed by Supabase Auth, no persisted session) -->
   <div class="panel-box login-box" id="loginCard">
-    <h2 style="margin-bottom: 1.2rem;">Admin Login</h2>
-    <form id="adminLoginForm">
+    <div class="login-brand">
+      <h2>Admin Login</h2>
+      <span class="login-pill">Portfolio Studio</span>
+    </div>
+    <p class="login-subtitle">Sign in to manage your poster, bio, media gallery, icons, theme palette, and update logs.</p>
+    <form id="adminLoginForm" onsubmit="return false;">
       <div class="form-group">
         <label>Admin ID</label>
         <input type="text" id="adminIdField" value="admin" readonly>
       </div>
       <div class="form-group">
         <label>Password</label>
-        <input type="password" id="adminPasswordField" placeholder="Enter admin password" required autocomplete="off">
+        <input type="password" id="adminPasswordField" placeholder="Enter admin password" required autocomplete="current-password">
       </div>
-      <div class="admin-actions" style="border:none; padding-top:0.5rem; margin-top:1rem;">
+      <div class="admin-actions login-actions">
         <a href="index.html" class="btn btn-cancel">Back to Site</a>
         <button type="submit" class="btn btn-save" id="loginSubmitBtn">Unlock Panel</button>
       </div>
@@ -686,222 +820,281 @@
 
   <!-- Admin Editor Card -->
   <div class="panel-box editor-box" id="editorCard">
-    <div class="editor-header">
+    <div class="studio-topbar">
       <div>
-        <h3>Portfolio Studio</h3>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;" id="lastUpdatedLabel">Manage content, media gallery, icons, theme colors &amp; update logs</p>
-      </div>
-      <span class="status-badge" id="saveStatusBadge">All Changes Saved</span>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="tabs-nav" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="tab-hero">Poster &amp; Bio</button>
-      <button type="button" class="tab-btn" data-tab="tab-social">Social &amp; Footer</button>
-      <button type="button" class="tab-btn" data-tab="tab-gallery">Media Gallery</button>
-      <button type="button" class="tab-btn" data-tab="tab-icon">Icon</button>
-      <button type="button" class="tab-btn" data-tab="tab-theme">Theme &amp; Colors</button>
-      <button type="button" class="tab-btn" data-tab="tab-logs">Update Logs</button>
-    </div>
-
-    <!-- TAB 1: Poster & Bio -->
-    <div class="tab-pane active" id="tab-hero">
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Poster Big Text</label>
-          <input type="text" id="inBgName" class="track-change" placeholder="Name">
+        <div class="studio-title-row">
+          <h3>Portfolio Studio</h3>
+          <span class="status-badge" id="saveStatusBadge">All Changes Saved</span>
         </div>
-        <div class="form-group">
-          <label>Poster Top Right Text</label>
-          <input type="text" id="inTopRight" class="track-change" placeholder="Enter text">
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Poster Bottom Line 1</label>
-          <input type="text" id="inRoleTop" class="track-change" placeholder="Enter text">
-        </div>
-        <div class="form-group">
-          <label>Poster Bottom Line 2</label>
-          <input type="text" id="inRoleBottom" class="track-change" placeholder="Enter text">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Poster Subject Image</label>
-        <div class="poster-preview-row">
-          <div class="square-icon-thumb" id="posterSquareIcon"></div>
-          <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
-            <input type="file" id="inPosterImage" accept="image/*" class="track-change">
-            <div class="dropzone-text">Click or drop a new poster image</div>
-            <div class="dropzone-sub" id="posterFileName">Supports PNG, JPG, WEBP</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Bio Description</label>
-        <textarea id="inBio" rows="4" class="track-change" placeholder="Bio"></textarea>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;" id="lastUpdatedLabel">Manage content, media gallery, icons, theme colors &amp; update logs</p>
       </div>
     </div>
 
-    <!-- TAB 2: Social & Footer -->
-    <div class="tab-pane" id="tab-social">
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Instagram URL</label>
-          <input type="url" id="inInsta" class="track-change" placeholder="Instagram link">
-        </div>
-        <div class="form-group">
-          <label>Snapchat URL</label>
-          <input type="url" id="inSnap" class="track-change" placeholder="Snapchat link">
-        </div>
+    <div class="studio-body">
+      <!-- Sidebar Navigation -->
+      <div class="tabs-nav" role="tablist" aria-orientation="vertical">
+        <button type="button" class="tab-btn active" data-tab="tab-hero">Poster &amp; Bio</button>
+        <button type="button" class="tab-btn" data-tab="tab-social">Social &amp; Footer</button>
+        <button type="button" class="tab-btn" data-tab="tab-gallery">
+          <span>Media Gallery</span>
+          <span class="tab-count" id="navGalleryCount">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-icon">Icons</button>
+        <button type="button" class="tab-btn" data-tab="tab-theme">Theme &amp; Colors</button>
+        <button type="button" class="tab-btn" data-tab="tab-logs">
+          <span>Update Logs</span>
+          <span class="tab-count" id="navLogsCount">0</span>
+        </button>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Threads URL</label>
-          <input type="url" id="inThreads" class="track-change" placeholder="Threads link">
-        </div>
-        <div class="form-group">
-          <label>Gallery Section Title</label>
-          <input type="text" id="inGalleryTitle" class="track-change" placeholder="Title">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Footer Copyright Text</label>
-        <input type="text" id="inFooterCopy" class="track-change" placeholder="Footer text">
-      </div>
-    </div>
-
-    <!-- TAB 3: Media Gallery -->
-    <div class="tab-pane" id="tab-gallery">
-      <div class="form-group">
-        <label>Upload Photos &amp; Videos (New items appear at the top)</label>
-        <div class="file-dropzone" id="galleryDropzone">
-          <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple class="track-change">
-          <div class="dropzone-text">Drag &amp; drop photos or videos here, or click to browse</div>
-          <div class="dropzone-sub" id="galleryQueueText">Multiple files supported (JPG, PNG, MP4, MOV)</div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
-          <label style="margin:0;">Arrange Gallery Order (Drag rows or use arrows)</label>
-          <span style="font-size:0.76rem; color:var(--text-muted);" id="galleryCountLabel">0 items</span>
-        </div>
-        <div class="order-list" id="orderList"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: Icon -->
-    <div class="tab-pane" id="tab-icon">
-      <div class="icon-manager-card">
-        <div class="icon-card-top">
-          <div>
-            <div class="icon-card-title">Add Icon for Portfolio (index.html)</div>
-            <div class="icon-card-sub">Browser tab favicon for your main portfolio page</div>
+      <div class="studio-content">
+        <!-- TAB 1: Poster & Bio -->
+        <div class="tab-pane active" id="tab-hero">
+          <div class="pane-header">
+            <div class="pane-title">Poster &amp; Bio</div>
+            <div class="pane-desc">Customize hero typography, subject artwork, and your short bio.</div>
           </div>
-          <button type="button" class="ctrl-btn del" id="removePortfolioIconBtn" style="display:none;">Remove Icon</button>
-        </div>
-        <div class="poster-preview-row">
-          <div class="square-icon-thumb" id="portfolioIconThumb"></div>
-          <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
-            <input type="file" id="inPortfolioIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
-            <div class="dropzone-text">Click or drop icon for Portfolio</div>
-            <div class="dropzone-sub" id="portfolioIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="icon-manager-card">
-        <div class="icon-card-top">
-          <div>
-            <div class="icon-card-title">Add Icon for Admin (admin.html)</div>
-            <div class="icon-card-sub">Browser tab favicon for this admin panel</div>
-          </div>
-          <button type="button" class="ctrl-btn del" id="removeAdminIconBtn" style="display:none;">Remove Icon</button>
-        </div>
-        <div class="poster-preview-row">
-          <div class="square-icon-thumb" id="adminIconThumb"></div>
-          <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
-            <input type="file" id="inAdminIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
-            <div class="dropzone-text">Click or drop icon for Admin</div>
-            <div class="dropzone-sub" id="adminIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
-          </div>
-        </div>
-      </div>
-    </div>
+          <div class="section-card">
+            <div class="section-card-label">Poster Typography</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Poster Big Text</label>
+                <input type="text" id="inBgName" class="track-change" placeholder="Name">
+              </div>
+              <div class="form-group">
+                <label>Poster Top Right Text</label>
+                <input type="text" id="inTopRight" class="track-change" placeholder="Enter text">
+              </div>
+            </div>
 
-    <!-- TAB 5: Theme & Colors -->
-    <div class="tab-pane" id="tab-theme">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <p style="font-size:0.84rem; color:var(--text-muted);">Pick a color or enter any valid 6-digit Hex code (e.g. <strong>#FAF9F6</strong>).</p>
-        <button type="button" class="btn btn-reset" id="resetColorsBtn">Reset Default Colors</button>
-      </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Poster Bottom Line 1</label>
+                <input type="text" id="inRoleTop" class="track-change" placeholder="Enter text">
+              </div>
+              <div class="form-group">
+                <label>Poster Bottom Line 2</label>
+                <input type="text" id="inRoleBottom" class="track-change" placeholder="Enter text">
+              </div>
+            </div>
+          </div>
 
-      <div class="color-grid">
-        <div class="color-card">
-          <span class="color-card-title">Page Background</span>
-          <div class="color-input-wrapper">
-            <input type="color" id="inColBg" data-hex-target="hexColBg">
-            <input type="text" id="hexColBg" class="hex-text-input track-change" maxlength="7" placeholder="#FAF9F6" data-picker-target="inColBg">
+          <div class="section-card">
+            <div class="section-card-label">Subject Artwork &amp; Bio</div>
+            <div class="form-group">
+              <label>Poster Subject Image</label>
+              <div class="poster-preview-row">
+                <div class="square-icon-thumb" id="posterSquareIcon"></div>
+                <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
+                  <input type="file" id="inPosterImage" accept="image/*" class="track-change">
+                  <div class="dropzone-text">Click or drop a new poster image</div>
+                  <div class="dropzone-sub" id="posterFileName">Supports PNG, JPG, WEBP</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Bio Description</label>
+              <textarea id="inBio" rows="4" class="track-change" placeholder="Bio"></textarea>
+            </div>
           </div>
         </div>
 
-        <div class="color-card">
-          <span class="color-card-title">Accent / Sand</span>
-          <div class="color-input-wrapper">
-            <input type="color" id="inColSand" data-hex-target="hexColSand">
-            <input type="text" id="hexColSand" class="hex-text-input track-change" maxlength="7" placeholder="#C1CDBA" data-picker-target="inColSand">
+        <!-- TAB 2: Social & Footer -->
+        <div class="tab-pane" id="tab-social">
+          <div class="pane-header">
+            <div class="pane-title">Social &amp; Footer</div>
+            <div class="pane-desc">Set profile links, gallery heading, and footer credit text.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">Social Links</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="url" id="inInsta" class="track-change" placeholder="Instagram link">
+              </div>
+              <div class="form-group">
+                <label>Snapchat URL</label>
+                <input type="url" id="inSnap" class="track-change" placeholder="Snapchat link">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Threads URL</label>
+              <input type="url" id="inThreads" class="track-change" placeholder="Threads link">
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">Section &amp; Footer Labels</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Gallery Section Title</label>
+                <input type="text" id="inGalleryTitle" class="track-change" placeholder="Title">
+              </div>
+              <div class="form-group">
+                <label>Footer Copyright Text</label>
+                <input type="text" id="inFooterCopy" class="track-change" placeholder="Footer text">
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="color-card">
-          <span class="color-card-title">Primary Text</span>
-          <div class="color-input-wrapper">
-            <input type="color" id="inColText" data-hex-target="hexColText">
-            <input type="text" id="hexColText" class="hex-text-input track-change" maxlength="7" placeholder="#2C3531" data-picker-target="inColText">
+        <!-- TAB 3: Media Gallery -->
+        <div class="tab-pane" id="tab-gallery">
+          <div class="pane-header">
+            <div class="pane-title">Media Gallery</div>
+            <div class="pane-desc">Upload new photos or videos and arrange their display order.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="form-group">
+              <label>Upload Photos &amp; Videos (New items appear at the top)</label>
+              <div class="file-dropzone" id="galleryDropzone">
+                <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple class="track-change">
+                <div class="dropzone-text">Drag &amp; drop photos or videos here, or click to browse</div>
+                <div class="dropzone-sub" id="galleryQueueText">Multiple files supported (JPG, PNG, MP4, MOV)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <label style="margin:0; font-size:0.82rem; font-weight:700; color:var(--text-dark);">Arrange Gallery Order (Drag rows or use arrows)</label>
+              <span style="font-size:0.76rem; color:var(--text-muted);" id="galleryCountLabel">0 items</span>
+            </div>
+            <div class="order-list" id="orderList"></div>
           </div>
         </div>
 
-        <div class="color-card">
-          <span class="color-card-title">Poster Gradient 1</span>
-          <div class="color-input-wrapper">
-            <input type="color" id="inColPoster1" data-hex-target="hexColPoster1">
-            <input type="text" id="hexColPoster1" class="hex-text-input track-change" maxlength="7" placeholder="#C1CDBA" data-picker-target="inColPoster1">
+        <!-- TAB 4: Icon -->
+        <div class="tab-pane" id="tab-icon">
+          <div class="pane-header">
+            <div class="pane-title">Browser Tab Icons</div>
+            <div class="pane-desc">Configure separate icons for your public portfolio and admin panel.</div>
+          </div>
+
+          <div class="icon-manager-card">
+            <div class="icon-card-top">
+              <div>
+                <div class="icon-card-title">Add Icon for Portfolio (index.html)</div>
+                <div class="icon-card-sub">Browser tab favicon for your main portfolio page</div>
+              </div>
+              <button type="button" class="ctrl-btn del" id="removePortfolioIconBtn" style="display:none;">Remove Icon</button>
+            </div>
+            <div class="poster-preview-row">
+              <div class="square-icon-thumb" id="portfolioIconThumb"></div>
+              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
+                <input type="file" id="inPortfolioIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
+                <div class="dropzone-text">Click or drop icon for Portfolio</div>
+                <div class="dropzone-sub" id="portfolioIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="icon-manager-card">
+            <div class="icon-card-top">
+              <div>
+                <div class="icon-card-title">Add Icon for Admin (admin.html)</div>
+                <div class="icon-card-sub">Browser tab favicon for this admin panel</div>
+              </div>
+              <button type="button" class="ctrl-btn del" id="removeAdminIconBtn" style="display:none;">Remove Icon</button>
+            </div>
+            <div class="poster-preview-row">
+              <div class="square-icon-thumb" id="adminIconThumb"></div>
+              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
+                <input type="file" id="inAdminIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
+                <div class="dropzone-text">Click or drop icon for Admin</div>
+                <div class="dropzone-sub" id="adminIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- TAB 5: Theme & Colors -->
+        <div class="tab-pane" id="tab-theme">
+          <div class="pane-header">
+            <div class="pane-title">Theme &amp; Colors</div>
+            <div class="pane-desc">Pick a color or enter any valid 6-digit Hex code (e.g. <strong>#FAF9F6</strong>).</div>
+          </div>
+
+          <div class="section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+              <span class="section-card-label" style="margin:0;">Palette Tokens</span>
+              <button type="button" class="btn btn-reset" id="resetColorsBtn">Reset Default Colors</button>
+            </div>
+
+            <div class="color-grid">
+              <div class="color-card">
+                <span class="color-card-title">Page Background</span>
+                <div class="color-input-wrapper">
+                  <input type="color" id="inColBg" data-hex-target="hexColBg">
+                  <input type="text" id="hexColBg" class="hex-text-input track-change" maxlength="7" placeholder="#FAF9F6" data-picker-target="inColBg">
+                </div>
+              </div>
+
+              <div class="color-card">
+                <span class="color-card-title">Accent / Sand</span>
+                <div class="color-input-wrapper">
+                  <input type="color" id="inColSand" data-hex-target="hexColSand">
+                  <input type="text" id="hexColSand" class="hex-text-input track-change" maxlength="7" placeholder="#C1CDBA" data-picker-target="inColSand">
+                </div>
+              </div>
+
+              <div class="color-card">
+                <span class="color-card-title">Primary Text</span>
+                <div class="color-input-wrapper">
+                  <input type="color" id="inColText" data-hex-target="hexColText">
+                  <input type="text" id="hexColText" class="hex-text-input track-change" maxlength="7" placeholder="#2C3531" data-picker-target="inColText">
+                </div>
+              </div>
+
+              <div class="color-card">
+                <span class="color-card-title">Poster Gradient 1</span>
+                <div class="color-input-wrapper">
+                  <input type="color" id="inColPoster1" data-hex-target="hexColPoster1">
+                  <input type="text" id="hexColPoster1" class="hex-text-input track-change" maxlength="7" placeholder="#C1CDBA" data-picker-target="inColPoster1">
+                </div>
+              </div>
+
+              <div class="color-card">
+                <span class="color-card-title">Poster Gradient 2</span>
+                <div class="color-input-wrapper">
+                  <input type="color" id="inColPoster2" data-hex-target="hexColPoster2">
+                  <input type="text" id="hexColPoster2" class="hex-text-input track-change" maxlength="7" placeholder="#E6D3A3" data-picker-target="inColPoster2">
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="color-card">
-          <span class="color-card-title">Poster Gradient 2</span>
-          <div class="color-input-wrapper">
-            <input type="color" id="inColPoster2" data-hex-target="hexColPoster2">
-            <input type="text" id="hexColPoster2" class="hex-text-input track-change" maxlength="7" placeholder="#E6D3A3" data-picker-target="inColPoster2">
+        <!-- TAB 6: Update Logs -->
+        <div class="tab-pane" id="tab-logs">
+          <div class="pane-header">
+            <div class="pane-title">Update Logs</div>
+            <div class="pane-desc">Tracks saves, media uploads, reordering, and deletions with timestamps.</div>
+          </div>
+
+          <div class="section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <p style="font-size:0.86rem; font-weight:700; color:var(--text-dark);">Recent Activity &amp; Update History</p>
+                <p style="font-size:0.78rem; color:var(--text-muted);">Clearing logs stages a change until you click Save Changes.</p>
+              </div>
+              <button type="button" class="btn btn-reset" id="clearLogsBtn">Clear Logs</button>
+            </div>
+            <div class="logs-list" id="logsList"></div>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- TAB 6: Update Logs -->
-    <div class="tab-pane" id="tab-logs">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
-        <div>
-          <p style="font-size:0.86rem; font-weight:700; color:var(--text-dark);">Recent Activity &amp; Update History</p>
-          <p style="font-size:0.78rem; color:var(--text-muted);">Tracks every save, media upload, reorder, and deletion with date &amp; time.</p>
-        </div>
-        <button type="button" class="btn btn-reset" id="clearLogsBtn">Clear Logs</button>
-      </div>
-      <div class="logs-list" id="logsList"></div>
     </div>
 
     <!-- Bottom Actions -->
     <div class="admin-actions">
       <button type="button" class="btn btn-danger" id="adminLogoutBtn">Logout</button>
       <div class="action-group-right">
-        <a href="index.html" target="_blank" class="btn btn-cancel">Preview Live Site</a>
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-cancel">Preview Live Site</a>
         <button type="button" class="btn btn-save" id="saveDatabaseBtn">Save Changes</button>
       </div>
     </div>
@@ -911,7 +1104,7 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
     const SUPABASE_URL = "https://xgtvjawhkvjrctdoovyv.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
@@ -960,7 +1153,7 @@
       auth: {
         storage: ephemeralAuthStorage,
         persistSession: false,
-        autoRefreshToken: false,
+        autoRefreshToken: true,
         detectSessionInUrl: false
       }
     });
@@ -997,6 +1190,36 @@
     let currentSession = null;
     let hasUnsavedChanges = false;
     let draggedIndex = null;
+    const pendingUploads = [];
+    const activeObjectUrls = new Set();
+
+    function trackPreviewUrl(file) {
+      const url = URL.createObjectURL(file);
+      activeObjectUrls.add(url);
+      return url;
+    }
+
+    function revokePreviewUrls() {
+      activeObjectUrls.forEach((url) => URL.revokeObjectURL(url));
+      activeObjectUrls.clear();
+    }
+
+    supabase.auth.onAuthStateChange((evt, session) => {
+      // Keep the editor locked if Supabase expires or revokes the session.
+      if (evt === "SIGNED_OUT" || !session) {
+        const hadSession = Boolean(currentSession);
+        currentSession = null;
+        if (hadSession) {
+          document.getElementById("editorCard").classList.remove("active");
+          document.getElementById("loginCard").classList.remove("hidden");
+          document.getElementById("adminPasswordField").value = "";
+          setUnsavedState(false);
+          if (evt !== "SIGNED_OUT") showToast("Session expired. Please log in again.", true);
+        }
+        return;
+      }
+      currentSession = session;
+    });
 
     function applyAdminFavicon(url) {
       const favEl = document.getElementById("admin-dynamic-favicon");
@@ -1031,7 +1254,7 @@
       }, 3200);
     }
 
-      // Format Date & Time cleanly (IST / Local)
+    // Format Date & Time cleanly (IST / Local)
     function formatTimestamp(isoString) {
       try {
         const d = new Date(isoString);
@@ -1049,12 +1272,19 @@
       }
     }
 
+    function updateNavCounters() {
+      const galCount = document.getElementById("navGalleryCount");
+      const logsCount = document.getElementById("navLogsCount");
+      if (galCount) galCount.textContent = String((siteData.photos || []).length);
+      if (logsCount) logsCount.textContent = String((siteData.updateLogs || []).length);
+    }
+
     // Record an Update Log entry inside siteData.updateLogs (keeps last 50 logs)
-    function addUpdateLog(action, type, details) {
-      if (!Array.isArray(siteData.updateLogs)) {
-        siteData.updateLogs = [];
+    function addUpdateLog(action, type, details, target = siteData) {
+      if (!Array.isArray(target.updateLogs)) {
+        target.updateLogs = [];
       }
-      siteData.updateLogs.unshift({
+      target.updateLogs.unshift({
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         action,
         type, // "save" | "upload" | "delete" | "reorder"
@@ -1062,8 +1292,8 @@
         timestamp: new Date().toISOString(),
         actor: "admin"
       });
-      if (siteData.updateLogs.length > 50) {
-        siteData.updateLogs = siteData.updateLogs.slice(0, 50);
+      if (target.updateLogs.length > 50) {
+        target.updateLogs = target.updateLogs.slice(0, 50);
       }
     }
 
@@ -1071,6 +1301,7 @@
       const listEl = document.getElementById("logsList");
       const headerLabel = document.getElementById("lastUpdatedLabel");
       const logs = siteData.updateLogs || [];
+      updateNavCounters();
 
       if (logs.length > 0) {
         headerLabel.textContent = `Last updated: ${formatTimestamp(logs[0].timestamp)} (${logs[0].action})`;
@@ -1156,6 +1387,16 @@
       return null;
     }
 
+    function normalizeUrl(val) {
+      let u = String(val || "").trim();
+      if (!u) return "";
+      if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+      let x;
+      try { x = new URL(u); } catch { throw new Error("Invalid URL: " + val); }
+      if (!/^https?:$/.test(x.protocol)) throw new Error("Only http(s) links are allowed: " + val);
+      return x.href;
+    }
+
     // Apply live theme preview strictly inside #editorCard only (does not mutate index.html)
     function applyLiveThemePreview() {
       const editorEl = document.getElementById("editorCard");
@@ -1163,6 +1404,8 @@
       editorEl.style.setProperty("--cream-bg", document.getElementById("inColBg").value);
       editorEl.style.setProperty("--sand-warm", document.getElementById("inColSand").value);
       editorEl.style.setProperty("--text-dark", document.getElementById("inColText").value);
+      editorEl.style.setProperty("--poster-accent", document.getElementById("inColPoster1").value);
+      editorEl.style.setProperty("--poster-gold", document.getElementById("inColPoster2").value);
     }
 
     function setupColorSync() {
@@ -1201,7 +1444,8 @@
     }
 
     function setColorField(pickerId, hexId, colorValue) {
-      const valid = normalizeHex(colorValue) || "#FAF9F6";
+      const keyMap = { inColBg: "bg", inColSand: "sand", inColText: "text", inColPoster1: "poster1", inColPoster2: "poster2" };
+      const valid = normalizeHex(colorValue) || defaultData.colors[keyMap[pickerId]];
       document.getElementById(pickerId).value = valid;
       document.getElementById(hexId).value = valid;
     }
@@ -1228,7 +1472,7 @@
 
       if (error) {
         showToast("Load error: " + error.message, true);
-        return;
+        return false;
       }
       if (data?.payload && Object.keys(data.payload).length > 0) {
         siteData = {
@@ -1242,46 +1486,51 @@
         };
         applyAdminFavicon(siteData.adminFaviconUrl || "");
       }
+      return true;
     }
 
-    async function saveToDatabase() {
+    async function saveToDatabase(payload = siteData) {
       if (!currentSession) {
         throw new Error("Please sign in with your password first.");
       }
       const { error } = await supabase
         .from("portfolio_data")
-        .upsert({ id: "main", payload: siteData }, { onConflict: "id" });
+        .upsert({ id: "main", payload }, { onConflict: "id" });
 
       if (error) {
         throw new Error("Database Save Error (RLS): " + error.message);
       }
 
       try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify(siteData));
+        localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
       } catch {}
-      applyAdminFavicon(siteData.adminFaviconUrl || "");
+      applyAdminFavicon(payload.adminFaviconUrl || "");
     }
 
     async function uploadMediaFile(file, folder) {
       if (!currentSession) {
         throw new Error("Please sign in with your password first.");
       }
+      if (file.size > 50 * 1024 * 1024) {
+        throw new Error(`"${file.name}" is larger than 50 MB.`);
+      }
+      const isVideo = (file.type || "").startsWith("video/") || /\.(mp4|mov|m4v|webm)$/i.test(file.name);
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       const storagePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${safeName}`;
 
       const { error } = await supabase.storage
         .from(BUCKET_NAME)
         .upload(storagePath, file, {
-          contentType: file.type || "application/octet-stream",
+          contentType: file.type || (isVideo ? "video/mp4" : "application/octet-stream"),
           upsert: true
         });
-
       if (error) {
         throw new Error("Media Upload Error (Storage Policy): " + error.message);
       }
 
+      pendingUploads.push(storagePath);
       const { data: pub } = supabase.storage.from(BUCKET_NAME).getPublicUrl(storagePath);
-      const mediaType = file.type.startsWith("video/") ? "video" : "image";
+      const mediaType = isVideo ? "video" : "image";
       return { url: pub.publicUrl, storagePath, type: mediaType, name: file.name };
     }
 
@@ -1353,6 +1602,8 @@
     async function reorderGallery(fromIndex, toIndex) {
       if (!currentSession) return;
       if (fromIndex === toIndex || toIndex < 0 || toIndex >= siteData.photos.length) return;
+      const backupPhotos = [...siteData.photos];
+      const backupLogs = [...(siteData.updateLogs || [])];
       const list = siteData.photos;
       const [movedItem] = list.splice(fromIndex, 1);
       list.splice(toIndex, 0, movedItem);
@@ -1367,25 +1618,35 @@
         renderLogsList();
         showToast("Gallery order updated.");
       } catch (err) {
+        siteData.photos = backupPhotos;
+        siteData.updateLogs = backupLogs;
+        renderOrderList();
+        renderLogsList();
         showToast(err.message, true);
       }
     }
 
     async function deleteGalleryItem(item) {
       if (!currentSession) return;
+      const prevPhotos = siteData.photos;
+      const prevLogs = [...(siteData.updateLogs || [])];
       try {
-        await deleteMediaFromStorage(item.storagePath);
-        siteData.photos = siteData.photos.filter(p => p.id !== item.id);
+        siteData.photos = prevPhotos.filter(p => p !== item);
         addUpdateLog(
           "Media Deleted",
           "delete",
           `Removed ${item.type === "video" ? "video" : "photo"} "${item.name || "Media"}" from gallery.`
         );
         await saveToDatabase();
+        try { await deleteMediaFromStorage(item.storagePath); } catch (e) { console.warn(e); }
         renderOrderList();
         renderLogsList();
         showToast("Media item deleted.");
       } catch (err) {
+        siteData.photos = prevPhotos;
+        siteData.updateLogs = prevLogs;
+        renderOrderList();
+        renderLogsList();
         showToast(err.message, true);
       }
     }
@@ -1396,6 +1657,7 @@
       listEl.innerHTML = "";
       const items = siteData.photos || [];
       countLabel.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+      updateNavCounters();
 
       if (!items.length) {
         listEl.innerHTML = `<div style="font-size:0.84rem; color:#5C6B64; padding:1rem; text-align:center; background:#FAF9F6; border-radius:12px;">No gallery items uploaded yet.</div>`;
@@ -1407,7 +1669,9 @@
         row.className = "order-row";
         row.draggable = true;
 
-        row.addEventListener("dragstart", () => {
+        row.addEventListener("dragstart", (e) => {
+          e.dataTransfer.setData("text/plain", String(idx));
+          e.dataTransfer.effectAllowed = "move";
           draggedIndex = idx;
           row.classList.add("dragging");
         });
@@ -1418,8 +1682,10 @@
         row.addEventListener("dragover", (e) => e.preventDefault());
         row.addEventListener("drop", async (e) => {
           e.preventDefault();
-          if (draggedIndex !== null && draggedIndex !== idx) {
-            await reorderGallery(draggedIndex, idx);
+          const fromData = e.dataTransfer ? Number.parseInt(e.dataTransfer.getData("text/plain"), 10) : NaN;
+          const sourceIdx = Number.isInteger(fromData) && fromData >= 0 ? fromData : draggedIndex;
+          if (sourceIdx !== null && sourceIdx !== idx) {
+            await reorderGallery(sourceIdx, idx);
           }
         });
 
@@ -1477,6 +1743,7 @@
     }
 
     function openEditor() {
+      revokePreviewUrls();
       document.getElementById("inBgName").value = siteData.bgName;
       document.getElementById("inTopRight").value = siteData.topRight;
       document.getElementById("inRoleTop").value = siteData.roleTop;
@@ -1512,12 +1779,14 @@
 
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("editorCard").classList.add("active");
-        }
+    }
+
     document.querySelectorAll(".track-change").forEach((el) => {
       el.addEventListener("input", () => setUnsavedState(true));
     });
 
     document.getElementById("inPosterImage").addEventListener("change", (e) => {
+      revokePreviewUrls();
       const file = e.target.files?.[0];
       const label = document.getElementById("posterFileName");
       if (!file) {
@@ -1526,7 +1795,7 @@
         return;
       }
       label.textContent = `Selected: ${file.name}`;
-      const previewUrl = URL.createObjectURL(file);
+      const previewUrl = trackPreviewUrl(file);
       const wrap = document.getElementById("posterSquareIcon");
       wrap.innerHTML = "";
       wrap.appendChild(createSquareThumb(previewUrl, "image", file.name, "No Img"));
@@ -1534,6 +1803,7 @@
     });
 
     document.getElementById("inPortfolioIcon").addEventListener("change", (e) => {
+      revokePreviewUrls();
       const file = e.target.files?.[0];
       const label = document.getElementById("portfolioIconFileName");
       if (!file) {
@@ -1542,7 +1812,7 @@
         return;
       }
       label.textContent = `Selected: ${file.name}`;
-      const previewUrl = URL.createObjectURL(file);
+      const previewUrl = trackPreviewUrl(file);
       const wrap = document.getElementById("portfolioIconThumb");
       wrap.innerHTML = "";
       wrap.appendChild(createSquareThumb(previewUrl, "image", file.name, "No Icon"));
@@ -1550,6 +1820,7 @@
     });
 
     document.getElementById("inAdminIcon").addEventListener("change", (e) => {
+      revokePreviewUrls();
       const file = e.target.files?.[0];
       const label = document.getElementById("adminIconFileName");
       if (!file) {
@@ -1558,7 +1829,7 @@
         return;
       }
       label.textContent = `Selected: ${file.name}`;
-      const previewUrl = URL.createObjectURL(file);
+      const previewUrl = trackPreviewUrl(file);
       const wrap = document.getElementById("adminIconThumb");
       wrap.innerHTML = "";
       wrap.appendChild(createSquareThumb(previewUrl, "image", file.name, "No Icon"));
@@ -1570,20 +1841,25 @@
       const btn = document.getElementById("removePortfolioIconBtn");
       btn.disabled = true;
       btn.textContent = "...";
+      const previous = { url: siteData.faviconUrl, path: siteData.faviconStoragePath, logs: [...(siteData.updateLogs || [])] };
       try {
-        if (siteData.faviconStoragePath) {
-          await deleteMediaFromStorage(siteData.faviconStoragePath);
-        }
         siteData.faviconUrl = "";
         siteData.faviconStoragePath = "";
-        document.getElementById("inPortfolioIcon").value = "";
-        document.getElementById("portfolioIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
         addUpdateLog("Portfolio Icon Removed", "delete", "Removed favicon icon for Portfolio (index.html).");
         await saveToDatabase();
+        document.getElementById("inPortfolioIcon").value = "";
+        document.getElementById("portfolioIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
+        if (previous.path) await deleteMediaFromStorage(previous.path).catch(() => {});
         renderIconSectionThumbs();
         renderLogsList();
         showToast("Portfolio icon removed.");
       } catch (err) {
+        siteData.faviconUrl = previous.url;
+        siteData.faviconStoragePath = previous.path;
+        siteData.updateLogs = previous.logs;
+        applyAdminFavicon(previous.url || "");
+        renderIconSectionThumbs();
+        renderLogsList();
         showToast(err.message, true);
       } finally {
         btn.disabled = false;
@@ -1596,20 +1872,25 @@
       const btn = document.getElementById("removeAdminIconBtn");
       btn.disabled = true;
       btn.textContent = "...";
+      const previous = { url: siteData.adminFaviconUrl, path: siteData.adminFaviconStoragePath, logs: [...(siteData.updateLogs || [])] };
       try {
-        if (siteData.adminFaviconStoragePath) {
-          await deleteMediaFromStorage(siteData.adminFaviconStoragePath);
-        }
         siteData.adminFaviconUrl = "";
         siteData.adminFaviconStoragePath = "";
-        document.getElementById("inAdminIcon").value = "";
-        document.getElementById("adminIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
         addUpdateLog("Admin Icon Removed", "delete", "Removed favicon icon for Admin (admin.html).");
         await saveToDatabase();
+        document.getElementById("inAdminIcon").value = "";
+        document.getElementById("adminIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
+        if (previous.path) await deleteMediaFromStorage(previous.path).catch(() => {});
         renderIconSectionThumbs();
         renderLogsList();
         showToast("Admin icon removed.");
       } catch (err) {
+        siteData.adminFaviconUrl = previous.url;
+        siteData.adminFaviconStoragePath = previous.path;
+        siteData.updateLogs = previous.logs;
+        applyAdminFavicon(previous.url || "");
+        renderIconSectionThumbs();
+        renderLogsList();
         showToast(err.message, true);
       } finally {
         btn.disabled = false;
@@ -1626,18 +1907,14 @@
       if (count > 0) setUnsavedState(true);
     });
 
-    // Clear Logs Button
-    document.getElementById("clearLogsBtn").addEventListener("click", async () => {
+    // Clear Logs Button (stages change until Save Changes)
+    document.getElementById("clearLogsBtn").addEventListener("click", () => {
       if (!currentSession) return;
-      if (!confirm("Are you sure you want to clear all update logs?")) return;
-      try {
-        siteData.updateLogs = [];
-        await saveToDatabase();
-        renderLogsList();
-        showToast("Update logs cleared.");
-      } catch (err) {
-        showToast(err.message, true);
-      }
+      if (!confirm("Clear update logs? Click Save Changes to apply permanently.")) return;
+      siteData.updateLogs = [];
+      renderLogsList();
+      setUnsavedState(true);
+      showToast("Update logs cleared. Click Save Changes to sync.");
     });
 
     // Login Form Submit (Default ID: admin -> authenticates via Supabase Auth every time)
@@ -1648,28 +1925,37 @@
       loginBtn.textContent = "Unlocking...";
 
       const password = document.getElementById("adminPasswordField").value;
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: ADMIN_EMAIL,
-        password
-      });
-
-      loginBtn.disabled = false;
-      loginBtn.textContent = "Unlock Panel";
-
-      if (error) {
-        showToast("Invalid password or unauthorized user.", true);
+      let data;
+      try {
+        const result = await supabase.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
+        data = result.data;
+        if (result.error || !data?.session) {
+          showToast("Invalid password or unauthorized user.", true);
+          return;
+        }
+        currentSession = data.session;
+      } catch (err) {
+        showToast("Login failed: " + (err?.message || "Network error."), true);
         return;
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Unlock Panel";
       }
 
-      currentSession = data.session;
       document.getElementById("adminPasswordField").value = "";
-      await fetchFromDatabase();
+      const loaded = await fetchFromDatabase();
+      if (!loaded) {
+        await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+        currentSession = null;
+        showToast("Could not load saved data - editor locked so nothing gets overwritten.", true);
+        return;
+      }
       openEditor();
       showToast("Welcome back to Portfolio Studio.");
     });
 
-    // Save Button Handler with Automatic Change Summary & Log Recording
-    document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
+    
+document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
       if (!currentSession) {
         showToast("Please sign in with your password first.", true);
         return;
@@ -1679,6 +1965,9 @@
       btn.disabled = true;
 
       try {
+        pendingUploads.length = 0;
+        const draft = structuredClone(siteData);
+        const staleFiles = [];
         const changes = [];
 
         const nextBgName = document.getElementById("inBgName").value.trim();
@@ -1686,81 +1975,81 @@
         const nextRoleTop = document.getElementById("inRoleTop").value.trim();
         const nextRoleBottom = document.getElementById("inRoleBottom").value.trim();
         const nextBio = document.getElementById("inBio").value.trim();
-        const nextInsta = document.getElementById("inInsta").value.trim();
-        const nextSnap = document.getElementById("inSnap").value.trim();
-        const nextThreads = document.getElementById("inThreads").value.trim();
+        const nextInsta = normalizeUrl(document.getElementById("inInsta").value);
+        const nextSnap = normalizeUrl(document.getElementById("inSnap").value);
+        const nextThreads = normalizeUrl(document.getElementById("inThreads").value);
         const nextGalleryTitle = document.getElementById("inGalleryTitle").value.trim();
         const nextFooterCopy = document.getElementById("inFooterCopy").value.trim();
 
         const nextColors = {
-          bg: document.getElementById("inColBg").value,
-          sand: document.getElementById("inColSand").value,
-          text: document.getElementById("inColText").value,
-          poster1: document.getElementById("inColPoster1").value,
-          poster2: document.getElementById("inColPoster2").value
+          bg: document.getElementById("inColBg").value.toUpperCase(),
+          sand: document.getElementById("inColSand").value.toUpperCase(),
+          text: document.getElementById("inColText").value.toUpperCase(),
+          poster1: document.getElementById("inColPoster1").value.toUpperCase(),
+          poster2: document.getElementById("inColPoster2").value.toUpperCase()
         };
 
         if (
-          nextBgName !== siteData.bgName ||
-          nextTopRight !== siteData.topRight ||
-          nextRoleTop !== siteData.roleTop ||
-          nextRoleBottom !== siteData.roleBottom
+          nextBgName !== draft.bgName ||
+          nextTopRight !== draft.topRight ||
+          nextRoleTop !== draft.roleTop ||
+          nextRoleBottom !== draft.roleBottom
         ) {
           changes.push("Poster text");
         }
-        if (nextBio !== siteData.bio) changes.push("Bio");
+        if (nextBio !== draft.bio) changes.push("Bio");
         if (
-          nextInsta !== siteData.insta ||
-          nextSnap !== siteData.snap ||
-          nextThreads !== siteData.threads
+          nextInsta !== draft.insta ||
+          nextSnap !== draft.snap ||
+          nextThreads !== draft.threads
         ) {
           changes.push("Social links");
         }
-        if (nextGalleryTitle !== siteData.galleryTitle) changes.push("Gallery title");
-        if (nextFooterCopy !== siteData.footerCopy) changes.push("Footer text");
-        if (JSON.stringify(nextColors) !== JSON.stringify(siteData.colors)) {
+        if (nextGalleryTitle !== draft.galleryTitle) changes.push("Gallery title");
+        if (nextFooterCopy !== draft.footerCopy) changes.push("Footer text");
+        if (JSON.stringify(nextColors) !== JSON.stringify(draft.colors)) {
           changes.push("Theme colors");
         }
 
-        siteData.bgName = nextBgName;
-        siteData.topRight = nextTopRight;
-        siteData.roleTop = nextRoleTop;
-        siteData.roleBottom = nextRoleBottom;
-        siteData.bio = nextBio;
-        siteData.insta = nextInsta;
-        siteData.snap = nextSnap;
-        siteData.threads = nextThreads;
-        siteData.galleryTitle = nextGalleryTitle;
-        siteData.footerCopy = nextFooterCopy;
-        siteData.colors = nextColors;
+        draft.bgName = nextBgName;
+        draft.topRight = nextTopRight;
+        draft.roleTop = nextRoleTop;
+        draft.roleBottom = nextRoleBottom;
+        draft.bio = nextBio;
+        draft.insta = nextInsta;
+        draft.snap = nextSnap;
+        draft.threads = nextThreads;
+        draft.galleryTitle = nextGalleryTitle;
+        draft.footerCopy = nextFooterCopy;
+        draft.colors = nextColors;
 
         const posterFile = document.getElementById("inPosterImage").files[0];
         if (posterFile) {
           btn.textContent = "Uploading Poster...";
-          if (siteData.posterStoragePath) await deleteMediaFromStorage(siteData.posterStoragePath);
+          if (draft.posterStoragePath) staleFiles.push(draft.posterStoragePath);
           const up = await uploadMediaFile(posterFile, "poster");
-          siteData.posterImageUrl = up.url;
-          siteData.posterStoragePath = up.storagePath;
+          draft.posterImageUrl = up.url;
+          draft.posterStoragePath = up.storagePath;
           changes.push(`Poster image (${posterFile.name})`);
         }
 
         const portfolioIconFile = document.getElementById("inPortfolioIcon").files[0];
         if (portfolioIconFile) {
           btn.textContent = "Uploading Portfolio Icon...";
-          if (siteData.faviconStoragePath) await deleteMediaFromStorage(siteData.faviconStoragePath);
+          if (draft.faviconStoragePath) staleFiles.push(draft.faviconStoragePath);
           const upFav = await uploadMediaFile(portfolioIconFile, "favicon");
-          siteData.faviconUrl = upFav.url;
-          siteData.faviconStoragePath = upFav.storagePath;
+          draft.faviconUrl = upFav.url;
+          draft.faviconStoragePath = upFav.storagePath;
           changes.push(`Portfolio icon (${portfolioIconFile.name})`);
         }
 
         const adminIconFile = document.getElementById("inAdminIcon").files[0];
         if (adminIconFile) {
           btn.textContent = "Uploading Admin Icon...";
-          if (siteData.adminFaviconStoragePath) await deleteMediaFromStorage(siteData.adminFaviconStoragePath);
+          if (draft.adminFaviconStoragePath) staleFiles.push(draft.adminFaviconStoragePath);
           const upAdm = await uploadMediaFile(adminIconFile, "admin-favicon");
-          siteData.adminFaviconUrl = upAdm.url;
-          siteData.adminFaviconStoragePath = upAdm.storagePath;
+          draft.adminFaviconUrl = upAdm.url;
+          draft.adminFaviconStoragePath = upAdm.storagePath;
           changes.push(`Admin icon (${adminIconFile.name})`);
         }
 
@@ -1779,8 +2068,14 @@
         }
 
         if (uploadedBatch.length > 0) {
-          siteData.photos = [...uploadedBatch, ...(siteData.photos || [])];
+          draft.photos = [...uploadedBatch, ...(draft.photos || [])];
           changes.push(`${uploadedBatch.length} new gallery ${uploadedBatch.length === 1 ? "item" : "items"}`);
+        }
+
+        if (!changes.length && !hasUnsavedChanges) {
+          setUnsavedState(false);
+          showToast("No changes to save.");
+          return;
         }
 
         const logType = uploadedBatch.length > 0 || posterFile || portfolioIconFile || adminIconFile ? "upload" : "save";
@@ -1788,10 +2083,14 @@
           ? `Updated: ${changes.join(", ")}.`
           : "Saved portfolio settings.";
 
-        addUpdateLog("Changes Saved", logType, logSummary);
+        addUpdateLog("Changes Saved", logType, logSummary, draft);
 
         btn.textContent = "Syncing Database...";
-        await saveToDatabase();
+        await saveToDatabase(draft);
+        siteData = draft;
+        pendingUploads.length = 0;
+        revokePreviewUrls();
+        for (const p of staleFiles) { await deleteMediaFromStorage(p).catch(() => {}); }
 
         document.getElementById("inPosterImage").value = "";
         document.getElementById("inPortfolioIcon").value = "";
@@ -1809,6 +2108,10 @@
         setUnsavedState(false);
         showToast("All changes saved permanently!");
       } catch (err) {
+        if (pendingUploads.length) {
+          await supabase.storage.from(BUCKET_NAME).remove([...pendingUploads]).catch(() => {});
+          pendingUploads.length = 0;
+        }
         showToast(err.message, true);
       } finally {
         btn.textContent = "Save Changes";
@@ -1824,6 +2127,7 @@
       await supabase.auth.signOut({ scope: "local" }).catch(() => {});
       memoryStorage.clear();
       clearPersistedAuthStorage();
+      revokePreviewUrls();
       currentSession = null;
       setUnsavedState(false);
       document.getElementById("adminPasswordField").value = "";
@@ -1841,3 +2145,4 @@
   </script>
 </body>
 </html>
+ 
