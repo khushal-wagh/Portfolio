@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500&family=Montserrat:wght@800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -117,7 +117,7 @@
 
     /* Studio Workspace Layout */
     .editor-box {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       display: none;
       padding: 0;
@@ -134,7 +134,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 1.5rem 2rem;
+      padding: 1.35rem 2rem;
       background: rgba(250, 249, 246, 0.85);
       border-bottom: 1px solid var(--card-border);
     }
@@ -167,11 +167,70 @@
       box-shadow: 0 0 0 1px #F59E0B;
     }
 
+    /* Visitor Counter Pill in Topbar */
+    .visitor-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1.5px solid #C1CDBA;
+      padding: 0.35rem 0.65rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(44, 53, 49, 0.05);
+    }
+
+    .visitor-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .visitor-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      min-width: 34px;
+      text-align: center;
+      padding: 0 0.25rem;
+    }
+
+    .v-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid #C1CDBA;
+      background: #FAF9F6;
+      color: #2C3531;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .v-btn:hover {
+      background: #2C3531;
+      color: #ffffff;
+      border-color: #2C3531;
+    }
+
+    .v-btn.reset-v {
+      width: auto;
+      padding: 0 0.5rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
     /* Two-Column Workspace Shell */
     .studio-body {
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      min-height: 480px;
+      grid-template-columns: 225px minmax(0, 1fr);
+      min-height: 500px;
     }
 
     .tabs-nav {
@@ -190,7 +249,7 @@
       border: 1px solid transparent;
       background: transparent;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -211,8 +270,7 @@
       border-color: var(--card-border);
       box-shadow: 0 4px 12px rgba(44, 53, 49, 0.06);
     }
-
-    .tab-count {
+   .tab-count {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       padding: 0.12rem 0.45rem;
@@ -273,6 +331,243 @@
       letter-spacing: 0.05em;
       color: var(--text-muted);
       margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Live Poster & Theme Preview Box (Exact 16:9 matching index.html) */
+    .live-preview-wrapper {
+      background: #EEF2E6;
+      border: 1.5px solid #C1CDBA;
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .live-preview-stage {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .mini-poster-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: rgba(255, 255, 255, 0.88);
+      overflow: hidden;
+      user-select: none;
+      container-type: inline-size;
+    }
+
+    .mini-poster-frame .top-left,
+    .mini-poster-frame .top-right {
+      position: absolute;
+      top: 5.5%;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.15cqw;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 3;
+    }
+
+    .mini-poster-frame .top-left { left: 3.6%; color: var(--lp-poster1, #C1CDBA); }
+    .mini-poster-frame .top-left span { color: var(--lp-poster2, #E6D3A3); }
+    .mini-poster-frame .top-right { right: 3.6%; color: var(--lp-poster1, #C1CDBA); }
+
+    .mini-poster-frame .bg-typography {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 96%;
+      text-align: center;
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      font-size: 28cqw;
+      line-height: 0.88;
+      letter-spacing: 0.015em;
+      color: var(--lp-poster1, #C1CDBA);
+      text-transform: uppercase;
+      white-space: nowrap;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .mini-poster-frame .subject-wrapper {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 99%;
+      width: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+      margin-bottom: 12px;
+    }
+
+    .mini-poster-frame .subject-wrapper img {
+      transform: scale(1.15);
+      transform-origin: bottom center;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+    }
+
+    .mini-poster-frame .bottom-left {
+      position: absolute;
+      bottom: 10.5%;
+      left: 3.6%;
+      z-index: 3;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .mini-poster-frame .bottom-left .role-top,
+    .mini-poster-frame .bottom-left .role-bottom {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4cqw;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .mini-poster-frame .bottom-left .role-top { color: var(--lp-poster1, #C1CDBA); }
+    .mini-poster-frame .bottom-left .role-bottom { color: var(--lp-poster2, #E6D3A3); }
+
+    /* Theme Preview Mini Card (for Theme Tab) */
+    .theme-preview-card {
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1.5px solid #C1CDBA;
+      background-color: var(--lp-bg, #FAF9F6);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-preview-bio-strip {
+      margin-top: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--lp-sand, #C1CDBA);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Readymade Color Theme Swatches */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .theme-preset-btn {
+      background: #ffffff;
+      border: 1.5px solid #E2E8DD;
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .theme-preset-btn:hover {
+      border-color: #2C3531;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(44, 53, 49, 0.08);
+    }
+
+    .theme-preset-btn.active {
+      border-color: #2C3531;
+      background: #EEF2E6;
+      box-shadow: 0 0 0 1px #2C3531;
+    }
+
+    .theme-swatches {
+      display: flex;
+      gap: 4px;
+    }
+
+    .theme-swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .theme-preset-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2C3531;
+    }
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider {
+      background-color: #2C3531;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
     }
 
     .form-group {
@@ -386,7 +681,6 @@
       display: block;
     }
 
-    /* Icon Manager Cards */
     .icon-manager-card {
       background: #FAF9F6;
       border: 1.5px solid #E2E8DD;
@@ -394,11 +688,6 @@
       padding: 1.15rem;
       margin-bottom: 1rem;
       transition: var(--transition);
-    }
-
-    .icon-manager-card:hover {
-      border-color: #C1CDBA;
-      background: #ffffff;
     }
 
     .icon-card-top {
@@ -478,14 +767,8 @@
       flex-shrink: 0;
     }
 
-    .color-input-wrapper input[type="color"]::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
-    .color-input-wrapper input[type="color"]::-webkit-color-swatch {
-      border: 1px solid rgba(0,0,0,0.12);
-      border-radius: 5px;
-    }
+    .color-input-wrapper input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-input-wrapper input[type="color"]::-webkit-color-swatch { border: 1px solid rgba(0,0,0,0.12); border-radius: 5px; }
 
     .hex-text-input {
       width: 100%;
@@ -499,7 +782,7 @@
       box-shadow: none !important;
     }
 
-    /* Gallery Order List with Drag & Drop */
+    /* Gallery Order List */
     .order-list {
       display: flex;
       flex-direction: column;
@@ -523,46 +806,12 @@
       transition: var(--transition);
     }
 
-    .order-row:hover {
-      border-color: #C1CDBA;
-      background: #ffffff;
-    }
-
-    .order-row.dragging {
-      opacity: 0.5;
-      border-style: dashed;
-      border-color: #2C3531;
-    }
-
-    .drag-handle {
-      color: #8A9992;
-      font-size: 1.1rem;
-      cursor: grab;
-      user-select: none;
-      padding-right: 0.2rem;
-    }
-
-    .order-left {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .order-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-weight: 600;
-      color: #2C3531;
-    }
-
-    .order-btns {
-      display: flex;
-      gap: 0.35rem;
-      flex-shrink: 0;
-    }
+    .order-row:hover { border-color: #C1CDBA; background: #ffffff; }
+    .order-row.dragging { opacity: 0.5; border-style: dashed; border-color: #2C3531; }
+    .drag-handle { color: #8A9992; font-size: 1.1rem; cursor: grab; user-select: none; padding-right: 0.2rem; }
+    .order-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; flex: 1; }
+    .order-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #2C3531; }
+    .order-btns { display: flex; gap: 0.35rem; flex-shrink: 0; }
 
     .ctrl-btn {
       background: #2C3531;
@@ -576,25 +825,12 @@
       transition: var(--transition);
     }
 
-    .ctrl-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      background: #1B221F;
-    }
+    .ctrl-btn:hover:not(:disabled) { transform: translateY(-1px); background: #1B221F; }
+    .ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .ctrl-btn.del { background: #DC2626; }
+    .ctrl-btn.del:hover { background: #B91C1C; }
 
-    .ctrl-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .ctrl-btn.del {
-      background: #DC2626;
-    }
-
-    .ctrl-btn.del:hover {
-      background: #B91C1C;
-    }
-
-    /* Update Logs Section */
+    /* Update Logs */
     .logs-list {
       display: flex;
       flex-direction: column;
@@ -616,52 +852,12 @@
       transition: var(--transition);
     }
 
-    .log-item:hover {
-      background: #ffffff;
-      border-color: #C1CDBA;
-    }
-
-    .log-item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .log-action-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      background: #E2E8DD;
-      color: #2C3531;
-    }
-
-    .log-action-badge.delete {
-      background: #FEE2E2;
-      color: #DC2626;
-    }
-
-    .log-action-badge.upload {
-      background: #DBEAFE;
-      color: #1D4ED8;
-    }
-
-    .log-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .log-details {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-dark);
-      line-height: 1.45;
-    }
+    .log-item-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .log-action-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 6px; background: #E2E8DD; color: #2C3531; }
+    .log-action-badge.delete { background: #FEE2E2; color: #DC2626; }
+    .log-action-badge.upload { background: #DBEAFE; color: #1D4ED8; }
+    .log-time { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .log-details { font-size: 0.85rem; font-weight: 500; color: var(--text-dark); line-height: 1.45; }
 
     /* Action Bar */
     .admin-actions {
@@ -681,11 +877,8 @@
       border-top: none;
     }
 
-    .action-group-right {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
+    .action-group-right { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
 
     .btn {
       padding: 0.7rem 1.35rem;
@@ -702,24 +895,17 @@
       transition: var(--transition);
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
+    .btn:active { transform: scale(0.98); }
     .btn-save { background: #2C3531; color: #fff; }
     .btn-save:hover:not(:disabled) { background: #1A201D; box-shadow: 0 6px 18px rgba(44, 53, 49, 0.22); }
     .btn-save:disabled { opacity: 0.65; cursor: wait; }
-
     .btn-cancel { background: #E2E8DD; color: #2C3531; }
     .btn-cancel:hover { background: #D3DDD0; }
-
     .btn-danger { background: #FEE2E2; color: #DC2626; }
     .btn-danger:hover { background: #FECACA; }
-
     .btn-reset { background: #ffffff; border: 1px solid #C1CDBA; color: #2C3531; font-size: 0.8rem; padding: 0.45rem 0.85rem; }
     .btn-reset:hover { background: #EEF2E6; }
 
-    /* Toast Notification */
     .toast-container {
       position: fixed;
       bottom: 1.5rem;
@@ -739,14 +925,9 @@
       font-weight: 600;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
       animation: slideInRight 0.3s ease forwards;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
     }
 
-    .toast.error {
-      background: #DC2626;
-    }
+    .toast.error { background: #DC2626; }
 
     @keyframes slideInRight {
       from { opacity: 0; transform: translateX(30px); }
@@ -754,9 +935,7 @@
     }
 
     @media (max-width: 780px) {
-      .studio-body {
-        grid-template-columns: 1fr;
-      }
+      .studio-body { grid-template-columns: 1fr; }
       .tabs-nav {
         flex-direction: row;
         overflow-x: auto;
@@ -764,18 +943,9 @@
         border-bottom: 1px solid var(--card-border);
         padding: 0.75rem 1rem;
       }
-      .tab-btn {
-        width: auto;
-        white-space: nowrap;
-        gap: 0.45rem;
-      }
-      .studio-content {
-        padding: 1.35rem;
-      }
-      .studio-topbar,
-      .admin-actions {
-        padding: 1.15rem 1.35rem;
-      }
+      .tab-btn { width: auto; white-space: nowrap; gap: 0.45rem; }
+      .studio-content { padding: 1.35rem; }
+      .studio-topbar, .admin-actions { padding: 1.15rem 1.35rem; }
     }
 
     @media (max-width: 640px) {
@@ -795,13 +965,13 @@
     <div class="blob blob-3"></div>
   </div>
 
-  <!-- Admin Login Card (Default ID: admin, backed by Supabase Auth, no persisted session) -->
+  <!-- Admin Login Card -->
   <div class="panel-box login-box" id="loginCard">
     <div class="login-brand">
       <h2>Admin Login</h2>
       <span class="login-pill">Portfolio Studio</span>
     </div>
-    <p class="login-subtitle">Sign in to manage your poster, bio, media gallery, icons, theme palette, and update logs.</p>
+    <p class="login-subtitle">Sign in to manage your poster, bio, media gallery, themes, SEO, backups, and visitor analytics.</p>
     <form id="adminLoginForm" onsubmit="return false;">
       <div class="form-group">
         <label>Admin ID</label>
@@ -826,7 +996,16 @@
           <h3>Portfolio Studio</h3>
           <span class="status-badge" id="saveStatusBadge">All Changes Saved</span>
         </div>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;" id="lastUpdatedLabel">Manage content, media gallery, icons, theme colors &amp; update logs</p>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;" id="lastUpdatedLabel">Manage content, live previews, themes, SEO &amp; backups</p>
+      </div>
+
+      <!-- Visitor Counter Controls (Admin-only, hidden on index.html) -->
+      <div class="visitor-widget" title="Portfolio Visitor Counter (Admin Only)">
+        <span class="visitor-label">Visitors:</span>
+        <button type="button" class="v-btn" id="decVisitorBtn" title="Decrement visitor count">&minus;</button>
+        <span class="visitor-num" id="visitorCountDisplay">0</span>
+        <button type="button" class="v-btn" id="incVisitorBtn" title="Increment visitor count">+</button>
+        <button type="button" class="v-btn reset-v" id="resetVisitorBtn" title="Reset visitor count to 0">Reset</button>
       </div>
     </div>
 
@@ -834,13 +1013,14 @@
       <!-- Sidebar Navigation -->
       <div class="tabs-nav" role="tablist" aria-orientation="vertical">
         <button type="button" class="tab-btn active" data-tab="tab-hero">Poster &amp; Bio</button>
-        <button type="button" class="tab-btn" data-tab="tab-social">Social &amp; Footer</button>
+        <button type="button" class="tab-btn" data-tab="tab-theme">Theme &amp; Colors</button>
         <button type="button" class="tab-btn" data-tab="tab-gallery">
           <span>Media Gallery</span>
           <span class="tab-count" id="navGalleryCount">0</span>
         </button>
+        <button type="button" class="tab-btn" data-tab="tab-social">Social &amp; Footer</button>
         <button type="button" class="tab-btn" data-tab="tab-icon">Icons</button>
-        <button type="button" class="tab-btn" data-tab="tab-theme">Theme &amp; Colors</button>
+        <button type="button" class="tab-btn" data-tab="tab-seo-backup">SEO &amp; Backup</button>
         <button type="button" class="tab-btn" data-tab="tab-logs">
           <span>Update Logs</span>
           <span class="tab-count" id="navLogsCount">0</span>
@@ -848,11 +1028,31 @@
       </div>
 
       <div class="studio-content">
-        <!-- TAB 1: Poster & Bio -->
+        <!-- TAB 1: Poster & Bio with Live Poster Preview -->
         <div class="tab-pane active" id="tab-hero">
           <div class="pane-header">
             <div class="pane-title">Poster &amp; Bio</div>
-            <div class="pane-desc">Customize hero typography, subject artwork, and your short bio.</div>
+            <div class="pane-desc">Edit poster text, image, or bio and watch the live preview update in real time.</div>
+          </div>
+
+          <!-- Live Poster Preview Box -->
+          <div class="live-preview-wrapper">
+            <div class="section-card-label" style="margin-bottom:0.65rem;">
+              <span>Live Poster Preview (16:9)</span>
+              <span style="font-size:0.7rem; font-weight:600; text-transform:none;">Updates live as you type</span>
+            </div>
+            <div class="live-preview-stage">
+              <div class="mini-poster-frame" id="livePosterPreviewBox">
+                <div class="top-left" id="lpDate"></div>
+                <div class="top-right" id="lpTopRight"></div>
+                <div class="bg-typography" id="lpBgName"></div>
+                <div class="subject-wrapper" id="lpSubjectWrap"></div>
+                <div class="bottom-left">
+                  <span class="role-top" id="lpRoleTop"></span>
+                  <span class="role-bottom" id="lpRoleBottom"></span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="section-card">
@@ -867,7 +1067,6 @@
                 <input type="text" id="inTopRight" class="track-change" placeholder="Enter text">
               </div>
             </div>
-
             <div class="grid-2">
               <div class="form-group">
                 <label>Poster Bottom Line 1</label>
@@ -883,7 +1082,7 @@
           <div class="section-card">
             <div class="section-card-label">Subject Artwork &amp; Bio</div>
             <div class="form-group">
-              <label>Poster Subject Image</label>
+              <label>Poster Subject Image (Changing image auto-generates matching color themes)</label>
               <div class="poster-preview-row">
                 <div class="square-icon-thumb" id="posterSquareIcon"></div>
                 <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
@@ -901,127 +1100,54 @@
           </div>
         </div>
 
-        <!-- TAB 2: Social & Footer -->
-        <div class="tab-pane" id="tab-social">
-          <div class="pane-header">
-            <div class="pane-title">Social &amp; Footer</div>
-            <div class="pane-desc">Set profile links, gallery heading, and footer credit text.</div>
-          </div>
-
-          <div class="section-card">
-            <div class="section-card-label">Social Links</div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label>Instagram URL</label>
-                <input type="url" id="inInsta" class="track-change" placeholder="Instagram link">
-              </div>
-              <div class="form-group">
-                <label>Snapchat URL</label>
-                <input type="url" id="inSnap" class="track-change" placeholder="Snapchat link">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Threads URL</label>
-              <input type="url" id="inThreads" class="track-change" placeholder="Threads link">
-            </div>
-          </div>
-
-          <div class="section-card">
-            <div class="section-card-label">Section &amp; Footer Labels</div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label>Gallery Section Title</label>
-                <input type="text" id="inGalleryTitle" class="track-change" placeholder="Title">
-              </div>
-              <div class="form-group">
-                <label>Footer Copyright Text</label>
-                <input type="text" id="inFooterCopy" class="track-change" placeholder="Footer text">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: Media Gallery -->
-        <div class="tab-pane" id="tab-gallery">
-          <div class="pane-header">
-            <div class="pane-title">Media Gallery</div>
-            <div class="pane-desc">Upload new photos or videos and arrange their display order.</div>
-          </div>
-
-          <div class="section-card">
-            <div class="form-group">
-              <label>Upload Photos &amp; Videos (New items appear at the top)</label>
-              <div class="file-dropzone" id="galleryDropzone">
-                <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple class="track-change">
-                <div class="dropzone-text">Drag &amp; drop photos or videos here, or click to browse</div>
-                <div class="dropzone-sub" id="galleryQueueText">Multiple files supported (JPG, PNG, MP4, MOV)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-              <label style="margin:0; font-size:0.82rem; font-weight:700; color:var(--text-dark);">Arrange Gallery Order (Drag rows or use arrows)</label>
-              <span style="font-size:0.76rem; color:var(--text-muted);" id="galleryCountLabel">0 items</span>
-            </div>
-            <div class="order-list" id="orderList"></div>
-          </div>
-        </div>
-
-        <!-- TAB 4: Icon -->
-        <div class="tab-pane" id="tab-icon">
-          <div class="pane-header">
-            <div class="pane-title">Browser Tab Icons</div>
-            <div class="pane-desc">Configure separate icons for your public portfolio and admin panel.</div>
-          </div>
-
-          <div class="icon-manager-card">
-            <div class="icon-card-top">
-              <div>
-                <div class="icon-card-title">Add Icon for Portfolio (index.html)</div>
-                <div class="icon-card-sub">Browser tab favicon for your main portfolio page</div>
-              </div>
-              <button type="button" class="ctrl-btn del" id="removePortfolioIconBtn" style="display:none;">Remove Icon</button>
-            </div>
-            <div class="poster-preview-row">
-              <div class="square-icon-thumb" id="portfolioIconThumb"></div>
-              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
-                <input type="file" id="inPortfolioIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
-                <div class="dropzone-text">Click or drop icon for Portfolio</div>
-                <div class="dropzone-sub" id="portfolioIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="icon-manager-card">
-            <div class="icon-card-top">
-              <div>
-                <div class="icon-card-title">Add Icon for Admin (admin.html)</div>
-                <div class="icon-card-sub">Browser tab favicon for this admin panel</div>
-              </div>
-              <button type="button" class="ctrl-btn del" id="removeAdminIconBtn" style="display:none;">Remove Icon</button>
-            </div>
-            <div class="poster-preview-row">
-              <div class="square-icon-thumb" id="adminIconThumb"></div>
-              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
-                <input type="file" id="inAdminIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
-                <div class="dropzone-text">Click or drop icon for Admin</div>
-                <div class="dropzone-sub" id="adminIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- TAB 5: Theme & Colors -->
+        <!-- TAB 2: Theme & Colors with Separate Live Theme Preview Box & Poster-Matched Themes -->
         <div class="tab-pane" id="tab-theme">
           <div class="pane-header">
             <div class="pane-title">Theme &amp; Colors</div>
-            <div class="pane-desc">Pick a color or enter any valid 6-digit Hex code (e.g. <strong>#FAF9F6</strong>).</div>
+            <div class="pane-desc">Choose poster-matched readymade themes or customize hex tokens with live preview.</div>
           </div>
 
+          <!-- Separate Live Theme Preview Box -->
+          <div class="live-preview-wrapper">
+            <div class="section-card-label" style="margin-bottom:0.65rem;">
+              <span>Live Theme Preview</span>
+              <span style="font-size:0.7rem; font-weight:600; text-transform:none;">Background, Poster &amp; Text Preview</span>
+            </div>
+            <div class="theme-preview-card" id="themePreviewCard">
+              <div class="live-preview-stage">
+                <div class="mini-poster-frame" id="themePosterPreviewBox">
+                  <div class="top-left" id="tpDate"></div>
+                  <div class="top-right" id="tpTopRight"></div>
+                  <div class="bg-typography" id="tpBgName"></div>
+                  <div class="subject-wrapper" id="tpSubjectWrap"></div>
+                  <div class="bottom-left">
+                    <span class="role-top" id="tpRoleTop"></span>
+                    <span class="role-bottom" id="tpRoleBottom"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="theme-preview-bio-strip" id="themePreviewBioStrip">
+                <div style="min-width:0;">
+                  <div id="tpBioSample" style="font-size:0.8rem; line-height:1.45; color:#5C6B64; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Live bio &amp; surface contrast preview</div>
+                </div>
+                <span id="tpHeadingSample" style="font-family:'Cinzel',serif; font-weight:700; font-size:0.88rem; color:#2C3531; flex-shrink:0;">GALLERY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Readymade Colour Themes (Matched to Poster Image Colors) -->
+          <div class="section-card">
+            <div class="section-card-label">
+              <span>Readymade Themes (Poster Image Matched)</span>
+              <button type="button" class="btn btn-reset" id="regeneratePosterThemesBtn">Re-extract from Poster</button>
+            </div>
+            <div class="themes-grid" id="readymadeThemesGrid"></div>
+          </div>
+
+          <!-- Fine-Tune Custom Palette Tokens -->
           <div class="section-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
-              <span class="section-card-label" style="margin:0;">Palette Tokens</span>
+              <span class="section-card-label" style="margin:0;">Custom Palette Tokens</span>
               <button type="button" class="btn btn-reset" id="resetColorsBtn">Reset Default Colors</button>
             </div>
 
@@ -1069,7 +1195,157 @@
           </div>
         </div>
 
-        <!-- TAB 6: Update Logs -->
+        <!-- TAB 3: Media Gallery -->
+        <div class="tab-pane" id="tab-gallery">
+          <div class="pane-header">
+            <div class="pane-title">Media Gallery</div>
+            <div class="pane-desc">Upload new photos or videos and arrange their display order.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="form-group">
+              <label>Upload Photos &amp; Videos (New items appear at the top)</label>
+              <div class="file-dropzone" id="galleryDropzone">
+                <input type="file" id="inGalleryFiles" accept="image/*,video/*" multiple class="track-change">
+                <div class="dropzone-text">Drag &amp; drop photos or videos here, or click to browse</div>
+                <div class="dropzone-sub" id="galleryQueueText">Multiple files supported (JPG, PNG, MP4, MOV)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+              <label style="margin:0; font-size:0.82rem; font-weight:700; color:var(--text-dark);">Arrange Gallery Order (Drag rows or use arrows)</label>
+              <span style="font-size:0.76rem; color:var(--text-muted);" id="galleryCountLabel">0 items</span>
+            </div>
+            <div class="order-list" id="orderList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Social & Footer -->
+        <div class="tab-pane" id="tab-social">
+          <div class="pane-header">
+            <div class="pane-title">Social &amp; Footer</div>
+            <div class="pane-desc">Set profile links, gallery heading, and footer credit text.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">Social Links</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="url" id="inInsta" class="track-change" placeholder="Instagram link">
+              </div>
+              <div class="form-group">
+                <label>Snapchat URL</label>
+                <input type="url" id="inSnap" class="track-change" placeholder="Snapchat link">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Threads URL</label>
+              <input type="url" id="inThreads" class="track-change" placeholder="Threads link">
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">Section &amp; Footer Labels</div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Gallery Section Title</label>
+                <input type="text" id="inGalleryTitle" class="track-change" placeholder="Title">
+              </div>
+              <div class="form-group">
+                <label>Footer Copyright Text</label>
+                <input type="text" id="inFooterCopy" class="track-change" placeholder="Footer text">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Icon -->
+        <div class="tab-pane" id="tab-icon">
+          <div class="pane-header">
+            <div class="pane-title">Browser Tab Icons</div>
+            <div class="pane-desc">Configure separate icons for your public portfolio and admin panel.</div>
+          </div>
+
+          <div class="icon-manager-card">
+            <div class="icon-card-top">
+              <div>
+                <div class="icon-card-title">Add Icon for Portfolio (index.html)</div>
+                <div class="icon-card-sub">Browser tab favicon for your main portfolio page</div>
+              </div>
+              <button type="button" class="ctrl-btn del" id="removePortfolioIconBtn" style="display:none;">Remove Icon</button>
+            </div>
+            <div class="poster-preview-row">
+              <div class="square-icon-thumb" id="portfolioIconThumb"></div>
+              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
+                <input type="file" id="inPortfolioIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
+                <div class="dropzone-text">Click or drop icon for Portfolio</div>
+                <div class="dropzone-sub" id="portfolioIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="icon-manager-card">
+            <div class="icon-card-top">
+              <div>
+                <div class="icon-card-title">Add Icon for Admin (admin.html)</div>
+                <div class="icon-card-sub">Browser tab favicon for this admin panel</div>
+              </div>
+              <button type="button" class="ctrl-btn del" id="removeAdminIconBtn" style="display:none;">Remove Icon</button>
+            </div>
+            <div class="poster-preview-row">
+              <div class="square-icon-thumb" id="adminIconThumb"></div>
+              <div class="file-dropzone" style="flex:1; padding: 0.85rem;">
+                <input type="file" id="inAdminIcon" accept="image/png,image/jpeg,image/webp,image/x-icon,image/svg+xml" class="track-change">
+                <div class="dropzone-text">Click or drop icon for Admin</div>
+                <div class="dropzone-sub" id="adminIconFileName">PNG, ICO, JPG, WEBP, SVG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- TAB 6: SEO & Backup / Restore -->
+        <div class="tab-pane" id="tab-seo-backup">
+          <div class="pane-header">
+            <div class="pane-title">SEO, Open Graph &amp; Backup</div>
+            <div class="pane-desc">Toggle default poster &amp; bio SEO tags, or export/restore a complete portfolio backup.</div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">SEO &amp; Open Graph Meta Tags</div>
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:0.9rem; font-weight:700; color:var(--text-dark);">Enable SEO &amp; Social Share Preview Tags</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem; line-height:1.45;">
+                  Uses your default Poster Image, Poster Name, and Bio for search indexing and Open Graph / WhatsApp / Instagram link previews.
+                </div>
+              </div>
+              <label class="switch" aria-label="Toggle SEO & Open Graph Meta Tags">
+                <input type="checkbox" id="inSeoEnabled" checked class="track-change">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div id="seoPreviewSummary" style="margin-top:0.9rem; padding:0.75rem 0.9rem; border-radius:10px; background:#ffffff; border:1px solid #E2E8DD; font-size:0.78rem; color:var(--text-muted); line-height:1.45;"></div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-card-label">Backup &amp; Restore</div>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.9rem; line-height:1.45;">
+              Download a full JSON backup of all your text, bio, gallery links, themes, visitor count, and settings — or restore from a previous backup file.
+            </p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-save" id="exportBackupBtn">Download Backup (.json)</button>
+              <label class="btn btn-cancel" style="cursor:pointer; margin:0;">
+                Restore from Backup
+                <input type="file" id="importBackupInput" accept="application/json,.json" style="display:none;">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 7: Update Logs -->
         <div class="tab-pane" id="tab-logs">
           <div class="pane-header">
             <div class="pane-title">Update Logs</div>
@@ -1110,13 +1386,8 @@
     const SUPABASE_ANON_KEY = "sb_publishable_pie0c1rj-Q6I_oiSRP7RRw_U39XkuGo";
     const BUCKET_NAME = "portfolio-images";
     const CACHE_KEY = "portfolio_site_data_v1";
-
-    // Set the email created in Supabase Dashboard -> Authentication -> Users
-    // Admin ID on screen remains "admin" by default
     const ADMIN_EMAIL = "admin@portfolio.com";
 
-    // Ephemeral in-memory storage adapter: prevents saving login tokens in localStorage/sessionStorage
-    // so every page load/refresh/re-open requires entering the password fresh.
     const memoryStorage = new Map();
     const ephemeralAuthStorage = {
       getItem: (key) => (memoryStorage.has(key) ? memoryStorage.get(key) : null),
@@ -1124,7 +1395,6 @@
       removeItem: (key) => { memoryStorage.delete(key); }
     };
 
-    // Purge any old persisted Supabase auth keys that may have been saved earlier
     function clearPersistedAuthStorage() {
       const targetStorages = [window.localStorage, window.sessionStorage];
       targetStorages.forEach((store) => {
@@ -1137,9 +1407,7 @@
             }
           }
           keysToRemove.forEach((k) => store.removeItem(k));
-        } catch {
-          // Ignore storage access errors in restricted webviews
-        }
+        } catch {}
       });
     }
 
@@ -1177,6 +1445,9 @@
       footerCopy: "",
       photos: [],
       updateLogs: [],
+      visitorCount: 0,
+      seoEnabled: true,
+      posterThemes: [],
       colors: {
         bg: "#FAF9F6",
         sand: "#C1CDBA",
@@ -1190,6 +1461,7 @@
     let currentSession = null;
     let hasUnsavedChanges = false;
     let draggedIndex = null;
+    let currentPosterPreviewSrc = "";
     const pendingUploads = [];
     const activeObjectUrls = new Set();
 
@@ -1205,7 +1477,6 @@
     }
 
     supabase.auth.onAuthStateChange((evt, session) => {
-      // Keep the editor locked if Supabase expires or revokes the session.
       if (evt === "SIGNED_OUT" || !session) {
         const hadSession = Boolean(currentSession);
         currentSession = null;
@@ -1224,11 +1495,8 @@
     function applyAdminFavicon(url) {
       const favEl = document.getElementById("admin-dynamic-favicon");
       if (!favEl) return;
-      if (url) {
-        favEl.setAttribute("href", url);
-      } else {
-        favEl.removeAttribute("href");
-      }
+      if (url) favEl.setAttribute("href", url);
+      else favEl.removeAttribute("href");
     }
 
     try {
@@ -1239,7 +1507,6 @@
       }
     } catch {}
 
-    // Toast Helper
     function showToast(message, isError = false) {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -1254,7 +1521,6 @@
       }, 3200);
     }
 
-    // Format Date & Time cleanly (IST / Local)
     function formatTimestamp(isoString) {
       try {
         const d = new Date(isoString);
@@ -1279,15 +1545,12 @@
       if (logsCount) logsCount.textContent = String((siteData.updateLogs || []).length);
     }
 
-    // Record an Update Log entry inside siteData.updateLogs (keeps last 50 logs)
     function addUpdateLog(action, type, details, target = siteData) {
-      if (!Array.isArray(target.updateLogs)) {
-        target.updateLogs = [];
-      }
+      if (!Array.isArray(target.updateLogs)) target.updateLogs = [];
       target.updateLogs.unshift({
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         action,
-        type, // "save" | "upload" | "delete" | "reorder"
+        type,
         details,
         timestamp: new Date().toISOString(),
         actor: "admin"
@@ -1306,7 +1569,7 @@
       if (logs.length > 0) {
         headerLabel.textContent = `Last updated: ${formatTimestamp(logs[0].timestamp)} (${logs[0].action})`;
       } else {
-        headerLabel.textContent = "Manage content, media gallery, icons, theme colors & update logs";
+        headerLabel.textContent = "Manage content, live previews, themes, SEO & backups";
       }
 
       if (!listEl) return;
@@ -1343,7 +1606,6 @@
       });
     }
 
-    // Unsaved Changes Badge
     function setUnsavedState(unsaved) {
       hasUnsavedChanges = unsaved;
       const badge = document.getElementById("saveStatusBadge");
@@ -1370,10 +1632,10 @@
         document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.add("active");
+        syncLivePreviews();
       });
     });
 
-    // Normalize and Validate Hex Code
     function normalizeHex(val) {
       if (!val) return null;
       let clean = val.trim();
@@ -1381,9 +1643,7 @@
       if (/^#[0-9A-Fa-f]{3}$/.test(clean)) {
         clean = "#" + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3];
       }
-      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) {
-        return clean.toUpperCase();
-      }
+      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) return clean.toUpperCase();
       return null;
     }
 
@@ -1397,7 +1657,298 @@
       return x.href;
     }
 
-    // Apply live theme preview strictly inside #editorCard only (does not mutate index.html)
+    // Color Helpers for Generating Poster-Matched Readymade Themes
+    function rgbToHex(r, g, b) {
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+      return "#" + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: h * 360, s: s * 100, l: l * 100 };
+    }
+
+    function hslToHex(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(100, s)) / 100;
+      l = Math.max(0, Math.min(100, l)) / 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return rgbToHex(f(0) * 255, f(8) * 255, f(4) * 255);
+    }
+
+    const fallbackThemes = [
+      {
+        name: "Classic Sage",
+        colors: { bg: "#FAF9F6", sand: "#C1CDBA", text: "#2C3531", poster1: "#C1CDBA", poster2: "#E6D3A3" }
+      },
+      {
+        name: "Warm Sand",
+        colors: { bg: "#FBF8F3", sand: "#D5C3AA", text: "#362E26", poster1: "#C9B393", poster2: "#E3C888" }
+      },
+      {
+        name: "Slate Mist",
+        colors: { bg: "#F6F8FA", sand: "#B8C4D0", text: "#24303C", poster1: "#A8B8C8", poster2: "#DFC99B" }
+      },
+      {
+        name: "Muted Clay",
+        colors: { bg: "#FBF7F5", sand: "#D6B8AD", text: "#3A2925", poster1: "#C8A396", poster2: "#E7CFA0" }
+      }
+    ];
+    // Extract Dominant & Accent Colors from Poster Image and Build Matching Themes
+    function extractThemesFromPosterImage(imageUrl) {
+      return new Promise((resolve) => {
+        if (!imageUrl) {
+          resolve(structuredClone(fallbackThemes));
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            const size = 64;
+            canvas.width = size;
+            canvas.height = size;
+            ctx.drawImage(img, 0, 0, size, size);
+            const data = ctx.getImageData(0, 0, size, size).data;
+
+            const buckets = new Map();
+            for (let i = 0; i < data.length; i += 4) {
+              const a = data[i + 3];
+              if (a < 140) continue; // skip transparent background
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const hsl = rgbToHsl(r, g, b);
+              if (hsl.l < 12 || hsl.l > 92) continue; // skip extreme black/white
+
+              const key = `${Math.round(r / 24) * 24},${Math.round(g / 24) * 24},${Math.round(b / 24) * 24}`;
+              const prev = buckets.get(key) || { count: 0, r: 0, g: 0, b: 0, sat: 0 };
+              prev.count++;
+              prev.r += r;
+              prev.g += g;
+              prev.b += b;
+              prev.sat = hsl.s;
+              buckets.set(key, prev);
+            }
+
+            const sorted = Array.from(buckets.values())
+              .map(v => ({
+                r: v.r / v.count,
+                g: v.g / v.count,
+                b: v.b / v.count,
+                score: v.count * (1 + v.sat / 65)
+              }))
+              .sort((a, b) => b.score - a.score);
+
+            if (!sorted.length) {
+              resolve(structuredClone(fallbackThemes));
+              return;
+            }
+
+            const c1 = rgbToHsl(sorted[0].r, sorted[0].g, sorted[0].b);
+            const c2 = sorted[1]
+              ? rgbToHsl(sorted[1].r, sorted[1].g, sorted[1].b)
+              : { h: (c1.h + 38) % 360, s: Math.max(28, c1.s), l: 68 };
+
+            const primaryHue = c1.h;
+            const secondaryHue = c2.h;
+            const mutedSat = Math.max(18, Math.min(44, c1.s));
+            const warmGoldSat = Math.max(32, Math.min(58, c2.s));
+
+            const generated = [
+              {
+                name: "Poster Harmony",
+                colors: {
+                  bg: hslToHex(primaryHue, Math.min(18, mutedSat * 0.45), 97),
+                  sand: hslToHex(primaryHue, mutedSat, 74),
+                  text: hslToHex(primaryHue, Math.min(30, mutedSat), 19),
+                  poster1: hslToHex(primaryHue, mutedSat, 72),
+                  poster2: hslToHex(secondaryHue, warmGoldSat, 75)
+                }
+              },
+              {
+                name: "Poster Soft Light",
+                colors: {
+                  bg: hslToHex(secondaryHue, 16, 98),
+                  sand: hslToHex(secondaryHue, Math.max(20, warmGoldSat * 0.75), 76),
+                  text: hslToHex(primaryHue, 26, 20),
+                  poster1: hslToHex(secondaryHue, Math.max(24, warmGoldSat * 0.8), 72),
+                  poster2: hslToHex(primaryHue, mutedSat, 76)
+                }
+              },
+              {
+                name: "Poster Editorial",
+                colors: {
+                  bg: "#FAF9F6",
+                  sand: hslToHex(primaryHue, Math.max(16, mutedSat * 0.85), 70),
+                  text: hslToHex(primaryHue, 22, 17),
+                  poster1: hslToHex(primaryHue, Math.max(22, mutedSat), 64),
+                  poster2: hslToHex((primaryHue + 35) % 360, 48, 74)
+                }
+              },
+              {
+                name: "Poster Warm Neutral",
+                colors: {
+                  bg: hslToHex((primaryHue + 20) % 360, 14, 96),
+                  sand: hslToHex((primaryHue + 20) % 360, 22, 75),
+                  text: hslToHex(primaryHue, 24, 21),
+                  poster1: hslToHex((primaryHue + 15) % 360, 26, 71),
+                  poster2: hslToHex(secondaryHue, 45, 76)
+                }
+              }
+            ];
+
+            resolve(generated);
+          } catch {
+            resolve(structuredClone(fallbackThemes));
+          }
+        };
+        img.onerror = () => resolve(structuredClone(fallbackThemes));
+        img.src = imageUrl;
+      });
+    }
+
+    function renderReadymadeThemes() {
+      const grid = document.getElementById("readymadeThemesGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const themes = (Array.isArray(siteData.posterThemes) && siteData.posterThemes.length)
+        ? siteData.posterThemes
+        : fallbackThemes;
+
+      const curBg = document.getElementById("inColBg").value.toUpperCase();
+      const curP1 = document.getElementById("inColPoster1").value.toUpperCase();
+
+      themes.forEach((theme) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = theme.colors.bg.toUpperCase() === curBg && theme.colors.poster1.toUpperCase() === curP1;
+        btn.className = `theme-preset-btn ${isActive ? "active" : ""}`;
+
+        const dots = [theme.colors.bg, theme.colors.sand, theme.colors.poster1, theme.colors.poster2, theme.colors.text]
+          .map(hex => `<span class="theme-swatch-dot" style="background:${hex};"></span>`)
+          .join("");
+
+        btn.innerHTML = `
+          <div class="theme-swatches">${dots}</div>
+          <span class="theme-preset-name">${theme.name}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          setColorField("inColBg", "hexColBg", theme.colors.bg);
+          setColorField("inColSand", "hexColSand", theme.colors.sand);
+          setColorField("inColText", "hexColText", theme.colors.text);
+          setColorField("inColPoster1", "hexColPoster1", theme.colors.poster1);
+          setColorField("inColPoster2", "hexColPoster2", theme.colors.poster2);
+          applyLiveThemePreview();
+          renderReadymadeThemes();
+          setUnsavedState(true);
+          showToast(`Applied "${theme.name}" theme.`);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // Sync Both Live Previews (Poster & Bio Tab + Theme & Colors Tab)
+    function syncLivePreviews() {
+      const now = new Date();
+      const dateHtml = `${now.getFullYear()} ${now.toLocaleString("en-US", { month: "long" }).toUpperCase()} <span>${String(now.getDate()).padStart(2, "0")}</span>`;
+
+      const bgName = document.getElementById("inBgName").value || "NAME";
+      const topRight = document.getElementById("inTopRight").value || "";
+      const roleTop = document.getElementById("inRoleTop").value || "";
+      const roleBottom = document.getElementById("inRoleBottom").value || "";
+      const bioVal = document.getElementById("inBio").value.trim();
+      const galTitleVal = document.getElementById("inGalleryTitle").value.trim() || "GALLERY";
+
+      const colBg = document.getElementById("inColBg").value;
+      const colSand = document.getElementById("inColSand").value;
+      const colText = document.getElementById("inColText").value;
+      const colPoster1 = document.getElementById("inColPoster1").value;
+      const colPoster2 = document.getElementById("inColPoster2").value;
+
+      // Update Tab 1 Live Poster Preview
+      document.getElementById("lpDate").innerHTML = dateHtml;
+      document.getElementById("lpTopRight").textContent = topRight;
+      document.getElementById("lpBgName").textContent = bgName;
+      document.getElementById("lpRoleTop").textContent = roleTop;
+      document.getElementById("lpRoleBottom").textContent = roleBottom;
+
+      const lpBox = document.getElementById("livePosterPreviewBox");
+      lpBox.style.setProperty("--lp-poster1", colPoster1);
+      lpBox.style.setProperty("--lp-poster2", colPoster2);
+
+      // Update Tab 2 Separate Live Theme Preview
+      document.getElementById("tpDate").innerHTML = dateHtml;
+      document.getElementById("tpTopRight").textContent = topRight;
+      document.getElementById("tpBgName").textContent = bgName;
+      document.getElementById("tpRoleTop").textContent = roleTop;
+      document.getElementById("tpRoleBottom").textContent = roleBottom;
+
+      const tpCard = document.getElementById("themePreviewCard");
+      tpCard.style.setProperty("--lp-bg", colBg);
+      tpCard.style.setProperty("--lp-sand", colSand);
+      tpCard.style.setProperty("--lp-poster1", colPoster1);
+      tpCard.style.setProperty("--lp-poster2", colPoster2);
+
+      const tpBioSample = document.getElementById("tpBioSample");
+      const tpHeadingSample = document.getElementById("tpHeadingSample");
+      const tpBioStrip = document.getElementById("themePreviewBioStrip");
+      if (tpBioSample) tpBioSample.textContent = bioVal || "Live bio & surface contrast preview";
+      if (tpHeadingSample) {
+        tpHeadingSample.textContent = galTitleVal;
+        tpHeadingSample.style.color = colText;
+      }
+      if (tpBioStrip) tpBioStrip.style.borderColor = colSand;
+
+      // Update Subject Image in both previews
+      ["lpSubjectWrap", "tpSubjectWrap"].forEach((wrapId) => {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        if (currentPosterPreviewSrc) {
+          let img = wrap.querySelector("img");
+          if (!img) {
+            img = document.createElement("img");
+            img.alt = "Poster Preview";
+            wrap.innerHTML = "";
+            wrap.appendChild(img);
+          }
+          if (img.getAttribute("src") !== currentPosterPreviewSrc) {
+            img.src = currentPosterPreviewSrc;
+          }
+        } else {
+          wrap.innerHTML = "";
+        }
+      });
+
+      // Update SEO Preview Summary
+      const seoEnabled = document.getElementById("inSeoEnabled").checked;
+      const seoBox = document.getElementById("seoPreviewSummary");
+      if (seoBox) {
+        if (seoEnabled) {
+          seoBox.innerHTML = `<strong>Active Meta Preview:</strong> Title: <em>${bgName} — Portfolio</em> &bull; Description: <em>${bioVal ? bioVal.slice(0, 90) + (bioVal.length > 90 ? "..." : "") : "(Uses default Bio)"}</em> &bull; OG Image: <em>${currentPosterPreviewSrc ? "Default Poster Image Linked" : "No Poster Image Set"}</em>`;
+        } else {
+          seoBox.innerHTML = `<strong>SEO Disabled:</strong> Search engines are set to <code>noindex, nofollow</code> and Open Graph link cards are turned off.`;
+        }
+      }
+    }
+
     function applyLiveThemePreview() {
       const editorEl = document.getElementById("editorCard");
       if (!editorEl) return;
@@ -1406,6 +1957,7 @@
       editorEl.style.setProperty("--text-dark", document.getElementById("inColText").value);
       editorEl.style.setProperty("--poster-accent", document.getElementById("inColPoster1").value);
       editorEl.style.setProperty("--poster-gold", document.getElementById("inColPoster2").value);
+      syncLivePreviews();
     }
 
     function setupColorSync() {
@@ -1415,6 +1967,7 @@
           hexInput.value = picker.value.toUpperCase();
           setUnsavedState(true);
           applyLiveThemePreview();
+          renderReadymadeThemes();
         });
       });
 
@@ -1425,6 +1978,7 @@
           if (validHex) {
             picker.value = validHex;
             applyLiveThemePreview();
+            renderReadymadeThemes();
           }
           setUnsavedState(true);
         });
@@ -1439,6 +1993,7 @@
             showToast("Invalid hex code reverted to previous color.", true);
           }
           applyLiveThemePreview();
+          renderReadymadeThemes();
         });
       });
     }
@@ -1458,11 +2013,115 @@
       setColorField("inColPoster1", "hexColPoster1", def.poster1);
       setColorField("inColPoster2", "hexColPoster2", def.poster2);
       applyLiveThemePreview();
+      renderReadymadeThemes();
       setUnsavedState(true);
       showToast("Colors reset to default sage palette.");
     });
 
-    // Database & Storage Operations via Authenticated Supabase Client (RLS Protected)
+    document.getElementById("regeneratePosterThemesBtn").addEventListener("click", async () => {
+      const themes = await extractThemesFromPosterImage(currentPosterPreviewSrc);
+      siteData.posterThemes = themes;
+      renderReadymadeThemes();
+      setUnsavedState(true);
+      showToast("Readymade themes refreshed from current poster image.");
+    });
+
+    // Visitor Counter Admin Controls (Increment, Decrement, Reset)
+    function updateVisitorDisplay() {
+      document.getElementById("visitorCountDisplay").textContent = String(Number(siteData.visitorCount) || 0);
+    }
+
+    document.getElementById("incVisitorBtn").addEventListener("click", () => {
+      siteData.visitorCount = (Number(siteData.visitorCount) || 0) + 1;
+      updateVisitorDisplay();
+      setUnsavedState(true);
+    });
+
+    document.getElementById("decVisitorBtn").addEventListener("click", () => {
+      siteData.visitorCount = Math.max(0, (Number(siteData.visitorCount) || 0) - 1);
+      updateVisitorDisplay();
+      setUnsavedState(true);
+    });
+
+    document.getElementById("resetVisitorBtn").addEventListener("click", () => {
+      siteData.visitorCount = 0;
+      updateVisitorDisplay();
+      setUnsavedState(true);
+      showToast("Visitor counter reset to 0. Click Save Changes to sync.");
+    });
+
+    // Backup & Restore Handlers
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const backupPayload = {
+        ...structuredClone(siteData),
+        bgName: document.getElementById("inBgName").value.trim(),
+        topRight: document.getElementById("inTopRight").value.trim(),
+        roleTop: document.getElementById("inRoleTop").value.trim(),
+        roleBottom: document.getElementById("inRoleBottom").value.trim(),
+        bio: document.getElementById("inBio").value.trim(),
+        insta: document.getElementById("inInsta").value.trim(),
+        snap: document.getElementById("inSnap").value.trim(),
+        threads: document.getElementById("inThreads").value.trim(),
+        galleryTitle: document.getElementById("inGalleryTitle").value.trim(),
+        footerCopy: document.getElementById("inFooterCopy").value.trim(),
+        seoEnabled: document.getElementById("inSeoEnabled").checked,
+        colors: {
+          bg: document.getElementById("inColBg").value.toUpperCase(),
+          sand: document.getElementById("inColSand").value.toUpperCase(),
+          text: document.getElementById("inColText").value.toUpperCase(),
+          poster1: document.getElementById("inColPoster1").value.toUpperCase(),
+          poster2: document.getElementById("inColPoster2").value.toUpperCase()
+        },
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `portfolio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Portfolio backup downloaded!");
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target?.result || "{}"));
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Invalid backup JSON structure.");
+          }
+          siteData = {
+            ...structuredClone(defaultData),
+            ...parsed,
+            photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+            updateLogs: Array.isArray(parsed.updateLogs) ? parsed.updateLogs : [],
+            visitorCount: Number(parsed.visitorCount) || 0,
+            seoEnabled: parsed.seoEnabled !== false,
+            colors: {
+              ...defaultData.colors,
+              ...(parsed.colors || {})
+            }
+          };
+          addUpdateLog("Backup Restored", "save", `Restored portfolio settings from "${file.name}".`);
+          openEditor();
+          setUnsavedState(true);
+          showToast("Backup restored! Click Save Changes to publish live.");
+        } catch (err) {
+          showToast("Restore failed: " + err.message, true);
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Database & Storage Operations
     async function fetchFromDatabase() {
       const { data, error } = await supabase
         .from("portfolio_data")
@@ -1479,6 +2138,9 @@
           ...structuredClone(defaultData),
           ...data.payload,
           updateLogs: Array.isArray(data.payload.updateLogs) ? data.payload.updateLogs : [],
+          visitorCount: Number(data.payload.visitorCount) || 0,
+          seoEnabled: data.payload.seoEnabled !== false,
+          posterThemes: Array.isArray(data.payload.posterThemes) ? data.payload.posterThemes : [],
           colors: {
             ...defaultData.colors,
             ...(data.payload.colors || {})
@@ -1572,7 +2234,7 @@
     function renderPosterSquareIcon() {
       const wrap = document.getElementById("posterSquareIcon");
       wrap.innerHTML = "";
-      wrap.appendChild(createSquareThumb(siteData.posterImageUrl, "image", "Poster Subject", "No Img"));
+      wrap.appendChild(createSquareThumb(currentPosterPreviewSrc, "image", "Poster Subject", "No Img"));
     }
 
     function renderIconSectionThumbs() {
@@ -1638,7 +2300,7 @@
           `Removed ${item.type === "video" ? "video" : "photo"} "${item.name || "Media"}" from gallery.`
         );
         await saveToDatabase();
-        try { await deleteMediaFromStorage(item.storagePath); } catch (e) { console.warn(e); }
+        try { await deleteMediaFromStorage(item.storagePath); } catch {}
         renderOrderList();
         renderLogsList();
         showToast("Media item deleted.");
@@ -1736,14 +2398,15 @@
         });
 
         btns.append(upBtn, downBtn, delBtn);
-
         row.append(left, btns);
         listEl.appendChild(row);
       });
     }
 
-    function openEditor() {
+    async function openEditor() {
       revokePreviewUrls();
+      currentPosterPreviewSrc = siteData.posterImageUrl || "";
+
       document.getElementById("inBgName").value = siteData.bgName;
       document.getElementById("inTopRight").value = siteData.topRight;
       document.getElementById("inRoleTop").value = siteData.roleTop;
@@ -1754,6 +2417,8 @@
       document.getElementById("inThreads").value = siteData.threads;
       document.getElementById("inGalleryTitle").value = siteData.galleryTitle;
       document.getElementById("inFooterCopy").value = siteData.footerCopy;
+      document.getElementById("inSeoEnabled").checked = siteData.seoEnabled !== false;
+
       document.getElementById("inPosterImage").value = "";
       document.getElementById("inPortfolioIcon").value = "";
       document.getElementById("inAdminIcon").value = "";
@@ -1762,7 +2427,6 @@
       document.getElementById("portfolioIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
       document.getElementById("adminIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
       document.getElementById("galleryQueueText").textContent = "Multiple files supported (JPG, PNG, MP4, MOV)";
-
       const c = siteData.colors || defaultData.colors;
       setColorField("inColBg", "hexColBg", c.bg);
       setColorField("inColSand", "hexColSand", c.sand);
@@ -1770,7 +2434,13 @@
       setColorField("inColPoster1", "hexColPoster1", c.poster1);
       setColorField("inColPoster2", "hexColPoster2", c.poster2);
 
+      if ((!siteData.posterThemes || !siteData.posterThemes.length) && currentPosterPreviewSrc) {
+        siteData.posterThemes = await extractThemesFromPosterImage(currentPosterPreviewSrc);
+      }
+
+      updateVisitorDisplay();
       applyLiveThemePreview();
+      renderReadymadeThemes();
       renderPosterSquareIcon();
       renderIconSectionThumbs();
       renderOrderList();
@@ -1782,24 +2452,40 @@
     }
 
     document.querySelectorAll(".track-change").forEach((el) => {
-      el.addEventListener("input", () => setUnsavedState(true));
+      el.addEventListener("input", () => {
+        setUnsavedState(true);
+        syncLivePreviews();
+      });
+      el.addEventListener("change", () => {
+        setUnsavedState(true);
+        syncLivePreviews();
+      });
     });
 
-    document.getElementById("inPosterImage").addEventListener("change", (e) => {
+    // When Poster Image Changes: Update Live Preview + Reset Readymade Themes to Match New Poster Colors
+    document.getElementById("inPosterImage").addEventListener("change", async (e) => {
       revokePreviewUrls();
       const file = e.target.files?.[0];
       const label = document.getElementById("posterFileName");
       if (!file) {
         label.textContent = "Supports PNG, JPG, WEBP";
+        currentPosterPreviewSrc = siteData.posterImageUrl || "";
         renderPosterSquareIcon();
+        syncLivePreviews();
         return;
       }
       label.textContent = `Selected: ${file.name}`;
       const previewUrl = trackPreviewUrl(file);
-      const wrap = document.getElementById("posterSquareIcon");
-      wrap.innerHTML = "";
-      wrap.appendChild(createSquareThumb(previewUrl, "image", file.name, "No Img"));
+      currentPosterPreviewSrc = previewUrl;
+      renderPosterSquareIcon();
+      syncLivePreviews();
+
+      // Auto-reset readymade themes to match the new poster image's colors
+      const newMatchedThemes = await extractThemesFromPosterImage(previewUrl);
+      siteData.posterThemes = newMatchedThemes;
+      renderReadymadeThemes();
       setUnsavedState(true);
+      showToast("Readymade themes updated to match the new poster image!");
     });
 
     document.getElementById("inPortfolioIcon").addEventListener("change", (e) => {
@@ -1857,7 +2543,6 @@
         siteData.faviconUrl = previous.url;
         siteData.faviconStoragePath = previous.path;
         siteData.updateLogs = previous.logs;
-        applyAdminFavicon(previous.url || "");
         renderIconSectionThumbs();
         renderLogsList();
         showToast(err.message, true);
@@ -1907,7 +2592,6 @@
       if (count > 0) setUnsavedState(true);
     });
 
-    // Clear Logs Button (stages change until Save Changes)
     document.getElementById("clearLogsBtn").addEventListener("click", () => {
       if (!currentSession) return;
       if (!confirm("Clear update logs? Click Save Changes to apply permanently.")) return;
@@ -1917,7 +2601,6 @@
       showToast("Update logs cleared. Click Save Changes to sync.");
     });
 
-    // Login Form Submit (Default ID: admin -> authenticates via Supabase Auth every time)
     document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const loginBtn = document.getElementById("loginSubmitBtn");
@@ -1950,12 +2633,11 @@
         showToast("Could not load saved data - editor locked so nothing gets overwritten.", true);
         return;
       }
-      openEditor();
+      await openEditor();
       showToast("Welcome back to Portfolio Studio.");
     });
 
-    
-document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
+    document.getElementById("saveDatabaseBtn").addEventListener("click", async () => {
       if (!currentSession) {
         showToast("Please sign in with your password first.", true);
         return;
@@ -1963,7 +2645,6 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
       const btn = document.getElementById("saveDatabaseBtn");
       btn.textContent = "Saving...";
       btn.disabled = true;
-
       try {
         pendingUploads.length = 0;
         const draft = structuredClone(siteData);
@@ -1980,6 +2661,8 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
         const nextThreads = normalizeUrl(document.getElementById("inThreads").value);
         const nextGalleryTitle = document.getElementById("inGalleryTitle").value.trim();
         const nextFooterCopy = document.getElementById("inFooterCopy").value.trim();
+        const nextSeoEnabled = document.getElementById("inSeoEnabled").checked;
+        const nextVisitorCount = Number(siteData.visitorCount) || 0;
 
         const nextColors = {
           bg: document.getElementById("inColBg").value.toUpperCase(),
@@ -2007,6 +2690,7 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
         }
         if (nextGalleryTitle !== draft.galleryTitle) changes.push("Gallery title");
         if (nextFooterCopy !== draft.footerCopy) changes.push("Footer text");
+        if (nextSeoEnabled !== (draft.seoEnabled !== false)) changes.push(`SEO (${nextSeoEnabled ? "ON" : "OFF"})`);
         if (JSON.stringify(nextColors) !== JSON.stringify(draft.colors)) {
           changes.push("Theme colors");
         }
@@ -2021,6 +2705,8 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
         draft.threads = nextThreads;
         draft.galleryTitle = nextGalleryTitle;
         draft.footerCopy = nextFooterCopy;
+        draft.seoEnabled = nextSeoEnabled;
+        draft.visitorCount = nextVisitorCount;
         draft.colors = nextColors;
 
         const posterFile = document.getElementById("inPosterImage").files[0];
@@ -2030,6 +2716,7 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
           const up = await uploadMediaFile(posterFile, "poster");
           draft.posterImageUrl = up.url;
           draft.posterStoragePath = up.storagePath;
+          draft.posterThemes = await extractThemesFromPosterImage(up.url);
           changes.push(`Poster image (${posterFile.name})`);
         }
 
@@ -2088,6 +2775,7 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
         btn.textContent = "Syncing Database...";
         await saveToDatabase(draft);
         siteData = draft;
+        currentPosterPreviewSrc = siteData.posterImageUrl || "";
         pendingUploads.length = 0;
         revokePreviewUrls();
         for (const p of staleFiles) { await deleteMediaFromStorage(p).catch(() => {}); }
@@ -2101,10 +2789,12 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
         document.getElementById("adminIconFileName").textContent = "PNG, ICO, JPG, WEBP, SVG";
         document.getElementById("galleryQueueText").textContent = "Multiple files supported (JPG, PNG, MP4, MOV)";
 
+        renderReadymadeThemes();
         renderPosterSquareIcon();
         renderIconSectionThumbs();
         renderOrderList();
         renderLogsList();
+        syncLivePreviews();
         setUnsavedState(false);
         showToast("All changes saved permanently!");
       } catch (err) {
@@ -2119,7 +2809,6 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
       }
     });
 
-    // Logout Handler
     document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
       if (hasUnsavedChanges && !confirm("You have unsaved changes. Are you sure you want to logout?")) {
         return;
@@ -2138,11 +2827,8 @@ document.getElementById("saveDatabaseBtn").addEventListener("click", async () =>
 
     setupColorSync();
 
-    // Intentionally DO NOT auto-restore any session on load:
-    // Every open or refresh requires entering the password fresh.
     document.getElementById("editorCard").classList.remove("active");
     document.getElementById("loginCard").classList.remove("hidden");
   </script>
 </body>
 </html>
- 
